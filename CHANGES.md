@@ -8,7 +8,7 @@ Features:
 -
 
 Changes:
--
+- Ship a `py.typed` marker ([PEP 561](https://peps.python.org/pep-0561/)), so type checkers in projects that use the client read its inline type hints instead of treating `courtlistener` as untyped.
 
 Fixes:
 -
