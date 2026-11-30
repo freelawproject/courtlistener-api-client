@@ -12,7 +12,11 @@ import httpx
 
 from courtlistener.exceptions import CourtListenerAPIError
 from courtlistener.models import ENDPOINTS
-from courtlistener.settings import get_api_base_url, get_api_token
+from courtlistener.settings import (
+    get_api_base_url,
+    get_api_token,
+    get_user_agent,
+)
 from courtlistener.sync_client.alerts import Alerts
 from courtlistener.sync_client.api_usage import ApiUsage
 from courtlistener.sync_client.citation_lookup import CitationLookup
@@ -32,6 +36,7 @@ class CourtListener:
         access_token: str | None = None,
         base_url: str | None = None,
         timeout: float = 300.0,
+        user_agent: str | None = None,
     ) -> None:
         """Initialize the CourtListener client.
 
@@ -45,6 +50,8 @@ class CourtListener:
                 takes precedence over ``api_token`` and the env var.
             base_url: Base URL for the CourtListener API.
             timeout: Request timeout in seconds.
+            user_agent: Identifies the calling software. It's sent ahead
+                of the SDK's own ``User-Agent`` token.
         """
         self.api_token = api_token or (
             None if access_token else get_api_token()
@@ -62,6 +69,7 @@ class CourtListener:
 
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.user_agent = get_user_agent(user_agent)
         self._http_client: httpx.Client | None = None
         self._resources: dict[str, Resource] = {}
 
@@ -100,6 +108,7 @@ class CourtListener:
                 base_url=self.base_url,
                 headers={
                     "Authorization": auth_header,
+                    "User-Agent": self.user_agent,
                 },
                 timeout=self.timeout,
             )
