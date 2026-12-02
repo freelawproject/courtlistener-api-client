@@ -5,7 +5,7 @@
 The following changes are not yet released, but are code complete:
 
 Features:
--
+- A new workflow monitors PyPi for malicious packages. Incredibly we already have one. This will run nightly to see if any others pop up.
 
 Changes:
 - Ship a `py.typed` marker ([PEP 561](https://peps.python.org/pep-0561/)), so type checkers in projects that use the client read its inline type hints instead of treating `courtlistener` as untyped.
@@ -269,4 +269,3 @@ Fixes:
 ### 0.0.1 - 2026-02-20
 
 - Initial release.
-
