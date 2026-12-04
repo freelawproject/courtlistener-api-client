@@ -5,6 +5,17 @@
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+### 2.1.0 - 2026-12-04
+
+Features:
 - Send a `User-Agent` on every request: `courtlistener-api-client/<version> (API Client; Free Law Project)`, with the version read from the installed package. Before, requests went out as httpx's default `python-httpx/x.y`, so CourtListener couldn't tell SDK traffic from any other Python script. A new `user_agent` option on `CourtListener` and `AsyncCourtListener` identifies the calling software; it's sent ahead of the SDK's own token, which is kept. It must be printable ASCII; anything else raises a `ValueError` when the client is created.
 
 Changes:
