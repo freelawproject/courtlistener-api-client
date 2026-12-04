@@ -121,3 +121,11 @@ async with AsyncCourtListener() as client:
     async for docket in results:
         print(docket)
 ```
+
+## Identifying your software
+
+Requests carry a `User-Agent` naming the SDK and its version. Pass `user_agent` to put your own product token in front of it, so CourtListener can tell your traffic apart:
+
+```python
+client = CourtListener(user_agent="MyApp/1.0 (+https://example.com)")
+```
