@@ -8,6 +8,17 @@ Features:
 -
 
 Changes:
+-
+
+Fixes:
+-
+
+### 2.2.0 - 2026-12-07
+
+Features:
+-
+
+Changes:
 - `docket_alerts.unsubscribe(docket)` now returns `True` when it deletes an alert and `False` when you had none for that docket, instead of raising `ValueError`, matching `subscribe`'s `already_subscribed`.
 
 Fixes:
