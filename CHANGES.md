@@ -11,6 +11,17 @@ Changes:
 -
 
 Fixes:
+-
+
+### 2.1.1 - 2026-12-07
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
 - `__in` on a multiple-choice field such as `jurisdiction` is now accepted and means the same as passing the values directly (`jurisdiction__in=F,FS` is `jurisdiction=F,FS`), and nested lists of choices are flattened. Before, these crashed with `TypeError: unhashable type`. Lookups a field doesn't take, such as `jurisdiction__exact` or `status__exact`, raise a validation error that names the lookup. [#442](https://github.com/freelawproject/courtlistener-api-client/issues/442)
 
 ### 2.1.0 - 2026-12-04
