@@ -243,10 +243,43 @@ def invalid_choice_error(
     )
 
 
+def unsupported_lookup_error(
+    field_name: str | None, lookup: dict[str, Any]
+) -> ValueError:
+    """Reject a lookup such as `court__exact` that a field doesn't take."""
+    flat = flatten_filters(lookup, str(field_name))
+    noun = "lookups" if len(flat) > 1 else "lookup"
+    named = ", ".join(f"'{key}'" for key in flat) or "'{}'"
+    return ValueError(
+        f"Invalid {noun} {named} for {field_name}: pass the value to "
+        f"`{field_name}` directly."
+    )
+
+
+def flatten_choice_values(values: list[Any]) -> list[Any]:
+    """Flatten nested lists and `{"in": ...}`: `x__in` means `x`."""
+    flat: list[Any] = []
+    for value in values:
+        if isinstance(value, dict) and value.keys() == {"in"}:
+            value = value["in"]
+        if isinstance(value, list):
+            flat.extend(flatten_choice_values(value))
+        else:
+            flat.append(value)
+    return flat
+
+
 def choice_validator(value: Any, info: ValidationInfo) -> None | int | str:
     if value is None:
         return None
     choice_dict = get_choice_dict_from_info(info)
+    if isinstance(value, list):
+        values = flatten_choice_values(value)
+        if len(values) != 1:
+            raise ValueError(f"{info.field_name} takes one value.")
+        value = values[0]
+    if isinstance(value, dict):
+        raise unsupported_lookup_error(info.field_name, value)
     valid_value = get_valid_choice(value, choice_dict)
     if valid_value is not None:
         return valid_value
@@ -259,7 +292,12 @@ def multiple_choice_validator(
     if values is None:
         return None
     choice_dict = get_choice_dict_from_info(info)
-    values_list = values if isinstance(values, list) else [values]
+    values_list = flatten_choice_values(
+        values if isinstance(values, list) else [values]
+    )
+    for value in values_list:
+        if isinstance(value, dict):
+            raise unsupported_lookup_error(info.field_name, value)
     valid_values: list[int | str] = []
     invalid_parts: list[Any] = []
     within = None
@@ -311,7 +349,9 @@ def in_pre_validator(
     if value is None:
         return None
     if isinstance(value, dict):
-        value = value.get("in")
+        if value.keys() != {"in"}:
+            raise unsupported_lookup_error(info.field_name, value)
+        value = value["in"]
         if isinstance(value, str):
             value = value.split(",")
     if isinstance(value, int | str):
