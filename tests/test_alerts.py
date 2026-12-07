@@ -170,19 +170,19 @@ class TestDocketAlertsUnsubscribe:
         mock_client._request.side_effect = [_page([existing]), {}]
 
         da = DocketAlerts(mock_client)
-        da.unsubscribe(docket=5)
+        assert da.unsubscribe(docket=5) is True
 
         method, path = mock_client._request.call_args_list[1].args
         assert method == "DELETE"
         assert path.endswith("/9/")
 
-    def test_raises_when_no_alert(self):
+    def test_returns_false_when_no_alert(self):
         mock_client = MagicMock()
         mock_client._request.side_effect = [_page([])]
 
         da = DocketAlerts(mock_client)
-        with pytest.raises(ValueError, match="No docket alert found"):
-            da.unsubscribe(docket=5)
+        assert da.unsubscribe(docket=5) is False
+        assert mock_client._request.call_count == 1
 
 
 class TestDocketAlertsValidation:
@@ -332,11 +332,10 @@ class TestDocketAlertsIntegration:
             assert again["already_subscribed"] is True
 
             stage = "unsubscribe"
-            client.docket_alerts.unsubscribe(docket=self.DOCKET_ID)
+            assert client.docket_alerts.unsubscribe(docket=self.DOCKET_ID)
 
             stage = "unsubscribe-when-empty"
-            with pytest.raises(ValueError):
-                client.docket_alerts.unsubscribe(docket=self.DOCKET_ID)
+            assert not client.docket_alerts.unsubscribe(docket=self.DOCKET_ID)
         except CourtListenerAPIError as exc:
             pytest.fail(
                 f"docket-alert lifecycle failed at stage {stage!r}: {exc}"
