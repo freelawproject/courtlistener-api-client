@@ -367,3 +367,76 @@ class TestNumberedSuffixHint:
         assert "no numbered subdivisions" in numbered_suffix_hint(
             "texapp1", {"texapp": "Court of Appeals of Texas"}
         )
+
+
+class TestLookupOnChoiceField:
+    """`x__in` on a multiple-choice field means `x`; other lookups are
+    validation errors, not TypeErrors."""
+
+    def error_for(self, endpoint, **kwargs):
+        with pytest.raises(ValidationError) as exc_info:
+            ENDPOINTS[endpoint](**kwargs)
+        return str(exc_info.value)
+
+    def test_in_lookup_is_accepted(self):
+        courts = ENDPOINTS["courts"](jurisdiction__in="F,FS")
+        assert courts.jurisdiction == ["F", "FS"]
+
+    def test_nested_in_with_a_list(self):
+        courts = ENDPOINTS["courts"](jurisdiction={"in": ["F", "FS"]})
+        assert courts.jurisdiction == ["F", "FS"]
+
+    def test_in_inside_a_list(self):
+        courts = ENDPOINTS["courts"](jurisdiction=["F", {"in": "FS"}])
+        assert courts.jurisdiction == ["F", "FS"]
+
+    def test_in_lookup_on_fields(self):
+        courts = ENDPOINTS["courts"](fields__in="id,jurisdiction")
+        plain = ENDPOINTS["courts"](fields="id,jurisdiction")
+        assert courts.fields == plain.fields
+
+    def test_nested_lists_are_flattened(self):
+        courts = ENDPOINTS["courts"](jurisdiction=[["F"], ["FS"]])
+        assert courts.jurisdiction == ["F", "FS"]
+
+    def test_in_lookup_values_still_validated(self):
+        msg = self.error_for("courts", jurisdiction__in="bogus")
+        assert "Invalid value 'bogus' for jurisdiction" in msg
+
+    def test_other_lookup_is_an_error(self):
+        msg = self.error_for("courts", jurisdiction__exact="FS")
+        assert (
+            "Invalid lookup 'jurisdiction__exact' for jurisdiction: pass "
+            "the value to `jurisdiction` directly." in msg
+        )
+
+    def test_several_lookups_named(self):
+        msg = self.error_for(
+            "courts", jurisdiction__exact="F", jurisdiction__gt="FS"
+        )
+        assert (
+            "Invalid lookups 'jurisdiction__exact', 'jurisdiction__gt'" in msg
+        )
+
+    def test_single_choice_in_lookup(self):
+        msg = self.error_for("debts", value_code__in="J,K")
+        assert "Invalid lookup 'value_code__in' for value_code" in msg
+
+    def test_single_choice_one_item_list(self):
+        assert ENDPOINTS["debts"](value_code=["J"]).value_code == "J"
+
+    def test_single_choice_several_values(self):
+        msg = self.error_for("debts", value_code=["J", "K"])
+        assert "value_code takes one value." in msg
+
+    def test_supported_in_lookup_still_works(self):
+        # prayers `status` has an `in` filter, handled by in_pre_validator.
+        assert ENDPOINTS["prayers"](status__in="1,2").status == {"in": "1,2"}
+
+    def test_unsupported_lookup_on_in_field(self):
+        msg = self.error_for("prayers", status__exact=1)
+        assert "Invalid lookup 'status__exact' for status" in msg
+
+    def test_plain_values_still_work(self):
+        courts = ENDPOINTS["courts"](jurisdiction="F,FS")
+        assert courts.jurisdiction == ["F", "FS"]
