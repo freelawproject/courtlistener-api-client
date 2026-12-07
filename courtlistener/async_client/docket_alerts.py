@@ -56,10 +56,10 @@ class AsyncDocketAlerts(AsyncResource):
 
         return await self.create(docket, alert_type=1)
 
-    async def unsubscribe(self, docket: int) -> None:
-        """Unsubscribe from a docket by docket ID."""
-        results = self.list(docket=docket)
-        async for alert in results:
+    async def unsubscribe(self, docket: int) -> bool:
+        """Unsubscribe from a docket by docket ID; False if you had no
+        alert for it."""
+        async for alert in self.list(docket=docket):
             await self.delete(alert["id"])
-            return
-        raise ValueError(f"No docket alert found for docket {docket}")
+            return True
+        return False

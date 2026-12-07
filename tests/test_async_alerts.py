@@ -112,17 +112,17 @@ class TestDocketAlertsUnsubscribe:
         client = _mock_client(_page([existing]), {})
 
         da = AsyncDocketAlerts(client)
-        await da.unsubscribe(docket=5)
+        assert await da.unsubscribe(docket=5) is True
 
         method, path = client._request.await_args_list[1].args
         assert method == "DELETE"
         assert path.endswith("/9/")
 
-    async def test_raises_when_no_alert(self):
+    async def test_returns_false_when_no_alert(self):
         client = _mock_client(_page([]))
         da = AsyncDocketAlerts(client)
-        with pytest.raises(ValueError, match="No docket alert found"):
-            await da.unsubscribe(docket=5)
+        assert await da.unsubscribe(docket=5) is False
+        assert client._request.await_count == 1
 
 
 class TestDocketAlertsValidation:
