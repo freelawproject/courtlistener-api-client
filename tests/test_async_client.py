@@ -274,3 +274,15 @@ class TestAsyncClientConstruction:
         cl = AsyncCourtListener(api_token="tok")
         await cl.aclose()
         assert cl._http_client is None
+
+
+@pytest.mark.parametrize("client_cls", [CourtListener, AsyncCourtListener])
+class TestClientTimeout:
+    def test_default_timeout_is_180_seconds(self, client_cls):
+        cl = client_cls(api_token="tok")
+        assert cl.timeout == 180.0
+        assert cl.client.timeout.read == 180.0
+
+    def test_custom_timeout_reaches_http_client(self, client_cls):
+        cl = client_cls(api_token="tok", timeout=30)
+        assert cl.client.timeout.read == 30
