@@ -35,7 +35,7 @@ class CourtListener:
         api_token: str | None = None,
         access_token: str | None = None,
         base_url: str | None = None,
-        timeout: float = 300.0,
+        timeout: float = 180.0,
         user_agent: str | None = None,
     ) -> None:
         """Initialize the CourtListener client.
