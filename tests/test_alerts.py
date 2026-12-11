@@ -112,6 +112,88 @@ class TestAlertsValidation:
             alerts.update(1, unknown_field="value")
 
 
+class TestAlertTypeMatchesQuery:
+    """Issue #451: alert_type must fit the query's type."""
+
+    @pytest.mark.parametrize("query_type", ["r", "d"])
+    @pytest.mark.parametrize("alert_type", ["r", "d"])
+    def test_create_recap_query_with_recap_alert_type(
+        self, query_type, alert_type
+    ):
+        mock_client = MagicMock()
+        Alerts(mock_client).create(
+            name="test",
+            query={"q": "test", "type": query_type},
+            rate="dly",
+            alert_type=alert_type,
+        )
+        body = mock_client._request.call_args[1]["json"]
+        assert body["alert_type"] == alert_type
+
+    @pytest.mark.parametrize("alert_type", [None, "o", "oa"])
+    def test_create_recap_query_requires_recap_alert_type(self, alert_type):
+        alerts = Alerts(MagicMock())
+        with pytest.raises(ValidationError, match="RECAP queries need"):
+            alerts.create(
+                name="test",
+                query="q=test&type=r",
+                rate="dly",
+                alert_type=alert_type,
+            )
+
+    @pytest.mark.parametrize(
+        ("query", "alert_type"),
+        [("q=test", "r"), ("q=test", "oa"), ("q=test&type=oa", "d")],
+    )
+    def test_create_other_query_rejects_alert_type(self, query, alert_type):
+        alerts = Alerts(MagicMock())
+        with pytest.raises(ValidationError, match="leave alert_type out"):
+            alerts.create(
+                name="test", query=query, rate="dly", alert_type=alert_type
+            )
+
+    @pytest.mark.parametrize(
+        ("query", "alert_type"),
+        [("q=test", None), ("q=test", "o"), ("q=test&type=oa", "oa")],
+    )
+    def test_create_other_query_allows_missing_or_same_type(
+        self, query, alert_type
+    ):
+        Alerts(MagicMock()).create(
+            name="test", query=query, rate="dly", alert_type=alert_type
+        )
+
+    def test_update_recap_query_with_recap_alert_type(self):
+        mock_client = MagicMock()
+        Alerts(mock_client).update(1, query="q=test&type=d", alert_type="r")
+        body = mock_client._request.call_args[1]["json"]
+        assert body["alert_type"] == "r"
+
+    def test_update_recap_query_requires_alert_type(self):
+        alerts = Alerts(MagicMock())
+        with pytest.raises(ValidationError, match="RECAP queries need"):
+            alerts.update(1, query="q=test&type=r")
+
+    def test_update_recap_query_rejects_other_alert_type(self):
+        alerts = Alerts(MagicMock())
+        with pytest.raises(ValidationError, match="RECAP queries need"):
+            alerts.update(1, query="q=test&type=r", alert_type="oa")
+
+    def test_update_other_query_rejects_alert_type(self):
+        alerts = Alerts(MagicMock())
+        with pytest.raises(ValidationError, match="leave alert_type out"):
+            alerts.update(1, query="q=test&type=oa", alert_type="r")
+
+    def test_update_other_query_allows_same_type(self):
+        Alerts(MagicMock()).update(1, query="q=test&type=oa", alert_type="oa")
+
+    def test_update_alert_type_without_query_is_not_checked(self):
+        mock_client = MagicMock()
+        Alerts(mock_client).update(1, alert_type="d")
+        body = mock_client._request.call_args[1]["json"]
+        assert body == {"alert_type": "d"}
+
+
 def _page(results):
     return {
         "count": len(results),

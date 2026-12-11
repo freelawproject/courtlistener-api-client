@@ -15,4 +15,4 @@ client.alerts.update(id, **data)
 | `name` | string | | Optional. |
 | `query` | string \| object | | Optional. Validated like `create`'s `query`. |
 | `rate` | string | (choices) | Optional. |
-| `alert_type` | string | (choices) | Optional. |
+| `alert_type` | string | (choices) | Optional. Checked against `query` when you pass one, as in `create`. |
