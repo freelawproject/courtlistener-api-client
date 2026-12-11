@@ -8,6 +8,17 @@ Features:
 -
 
 Changes:
+-
+
+Fixes:
+-
+
+### 2.2.2 - 2026-12-11
+
+Features:
+-
+
+Changes:
 - `alerts.create` and `alerts.update` now check `alert_type` against the query's type: RECAP queries (`type` `r` or `d`) need `alert_type` `r` or `d`, and other queries reject a different `alert_type`. [#451](https://github.com/freelawproject/courtlistener-api-client/issues/451)
 
 Fixes:
