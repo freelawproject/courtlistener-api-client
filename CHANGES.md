@@ -8,6 +8,17 @@ Features:
 -
 
 Changes:
+-
+
+Fixes:
+-
+
+### 2.2.1 - 2026-12-11
+
+Features:
+-
+
+Changes:
 - The default request timeout for `CourtListener` and `AsyncCourtListener` is now 180 seconds instead of 300. [#448](https://github.com/freelawproject/courtlistener-api-client/issues/448)
 
 Fixes:
