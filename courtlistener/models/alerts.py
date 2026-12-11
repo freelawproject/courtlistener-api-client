@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Annotated, Any, Literal
 from urllib.parse import parse_qs, urlencode
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict
+from pydantic import BaseModel, BeforeValidator, ConfigDict, model_validator
 
 from courtlistener.utils import (
     flatten_filters,
@@ -13,6 +13,7 @@ from courtlistener.utils import (
 
 RateType = Literal["rt", "dly", "wly", "mly", "off"]
 AlertsType = Literal["o", "r", "d", "oa"]
+RECAP_ALERT_TYPES = ("r", "d")
 
 
 def normalize_search_query(query: str | dict[str, Any] | None) -> str | None:
@@ -34,6 +35,26 @@ def normalize_search_query(query: str | dict[str, Any] | None) -> str | None:
     return urlencode(flat, doseq=True)
 
 
+def check_alert_type(
+    query: str | dict[str, Any] | None, alert_type: str | None
+) -> None:
+    """Check that alert_type fits the type of a normalized query."""
+    if not isinstance(query, str):
+        return
+    query_type = parse_qs(query).get("type", ["o"])[0]
+    if query_type in RECAP_ALERT_TYPES:
+        if alert_type not in RECAP_ALERT_TYPES:
+            raise ValueError(
+                "RECAP queries need alert_type 'r' (cases and filings) "
+                "or 'd' (cases only)."
+            )
+    elif alert_type is not None and alert_type != query_type:
+        raise ValueError(
+            f"alert_type {alert_type!r} doesn't match the query's type "
+            f"{query_type!r}; leave alert_type out for non-RECAP queries."
+        )
+
+
 class AlertsCreate(BaseModel):
     """Validation model for creating a search alert."""
 
@@ -46,6 +67,11 @@ class AlertsCreate(BaseModel):
     ]
     rate: RateType
     alert_type: AlertsType | None = None
+
+    @model_validator(mode="after")
+    def _check_alert_type(self) -> AlertsCreate:
+        check_alert_type(self.query, self.alert_type)
+        return self
 
 
 class AlertsUpdate(BaseModel):
@@ -60,3 +86,9 @@ class AlertsUpdate(BaseModel):
     ] = None
     rate: RateType | None = None
     alert_type: AlertsType | None = None
+
+    @model_validator(mode="after")
+    def _check_alert_type(self) -> AlertsUpdate:
+        # Without a query, the stored alert's type is unknown.
+        check_alert_type(self.query, self.alert_type)
+        return self

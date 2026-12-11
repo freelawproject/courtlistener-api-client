@@ -60,6 +60,28 @@ class TestAlerts:
         with pytest.raises(ValidationError):
             await alerts.update(1, unknown_field="value")
 
+    async def test_create_recap_query_requires_alert_type(self):
+        alerts = AsyncAlerts(_mock_client())
+        with pytest.raises(ValidationError, match="RECAP queries need"):
+            await alerts.create(name="test", query="q=test&type=r", rate="dly")
+
+    async def test_create_other_query_rejects_alert_type(self):
+        alerts = AsyncAlerts(_mock_client())
+        with pytest.raises(ValidationError, match="leave alert_type out"):
+            await alerts.create(
+                name="test", query="q=test", rate="dly", alert_type="r"
+            )
+
+    async def test_update_recap_query_requires_alert_type(self):
+        alerts = AsyncAlerts(_mock_client())
+        with pytest.raises(ValidationError, match="RECAP queries need"):
+            await alerts.update(1, query="q=test&type=d")
+
+    async def test_update_other_query_rejects_alert_type(self):
+        alerts = AsyncAlerts(_mock_client())
+        with pytest.raises(ValidationError, match="leave alert_type out"):
+            await alerts.update(1, query="q=test&type=oa", alert_type="d")
+
     async def test_delete(self):
         client = _mock_client({})
         alerts = AsyncAlerts(client)

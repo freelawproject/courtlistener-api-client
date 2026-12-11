@@ -24,7 +24,7 @@ client.alerts.list(**kwargs)
 
 ### create
 
-Model: [`AlertsCreate`](../../courtlistener/models/alerts.py#L37)
+Model: [`AlertsCreate`](../../courtlistener/models/alerts.py#L58)
 
 Create a search alert.
 
@@ -37,13 +37,13 @@ client.alerts.create(name, query, rate, alert_type=None)
 | `name` | string | | |
 | `query` | string \| object | | A search query string (`q=foo&type=o`) or a dict of search parameters, validated like `client.search.list()`. `type` defaults to `o`. |
 | `rate` | string | [5](#rate) | |
-| `alert_type` | string | [4](#alert_type-create) | Optional. |
+| `alert_type` | string | [4](#alert_type-create) | Required for RECAP queries (`type` `r` or `d`): `r` for cases and filings, `d` for cases only. Leave it out for other queries, which take the query's type. |
 
 ## PATCH
 
 ### update
 
-Model: [`AlertsUpdate`](../../courtlistener/models/alerts.py#L51)
+Model: [`AlertsUpdate`](../../courtlistener/models/alerts.py#L77)
 
 Update a search alert. Only the fields you pass change.
 
@@ -57,7 +57,7 @@ client.alerts.update(id, **data)
 | `name` | string | | Optional. |
 | `query` | string \| object | | Optional. Validated like `create`'s `query`. |
 | `rate` | string | [5](#rate) | Optional. |
-| `alert_type` | string | [4](#alert_type-create) | Optional. |
+| `alert_type` | string | [4](#alert_type-create) | Optional. Checked against `query` when you pass one, as in `create`. |
 
 ## DELETE
 
