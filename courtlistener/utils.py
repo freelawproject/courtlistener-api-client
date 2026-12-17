@@ -3,9 +3,9 @@ import re
 from collections.abc import Iterable
 from contextlib import suppress
 from datetime import date
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, get_args
 
-from pydantic import TypeAdapter, ValidationInfo
+from pydantic import BaseModel, TypeAdapter, ValidationInfo
 from pydantic.fields import FieldInfo
 
 from courtlistener.exceptions import InvalidFieldsError
@@ -269,7 +269,22 @@ def flatten_choice_values(values: list[Any]) -> list[Any]:
     return flat
 
 
-def choice_validator(value: Any, info: ValidationInfo) -> None | int | str:
+def takes_lookups(info: ValidationInfo, lookups: dict[str, Any]) -> bool:
+    """Whether a field's filter model, if it has one, takes these lookups."""
+    field = get_endpoint_model_from_info(info).model_fields[
+        str(info.field_name)
+    ]
+    return bool(lookups) and any(
+        isinstance(arg, type)
+        and issubclass(arg, BaseModel)
+        and lookups.keys() <= arg.model_fields.keys()
+        for arg in get_args(field.annotation)
+    )
+
+
+def choice_validator(
+    value: Any, info: ValidationInfo
+) -> None | int | str | dict[str, Any]:
     if value is None:
         return None
     choice_dict = get_choice_dict_from_info(info)
@@ -279,6 +294,8 @@ def choice_validator(value: Any, info: ValidationInfo) -> None | int | str:
             raise ValueError(f"{info.field_name} takes one value.")
         value = values[0]
     if isinstance(value, dict):
+        if takes_lookups(info, value):
+            return value
         raise unsupported_lookup_error(info.field_name, value)
     valid_value = get_valid_choice(value, choice_dict)
     if valid_value is not None:

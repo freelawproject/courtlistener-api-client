@@ -11,7 +11,7 @@ Changes:
 -
 
 Fixes:
--
+- Choice fields now accept the lookups their docs list, such as `ocr_status__gte`, `stt_status__range` and `dob_state__startswith`. Before, these raised a validation error.
 
 ### 2.2.2 - 2026-12-11
 
