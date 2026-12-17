@@ -11,7 +11,7 @@ Changes:
 -
 
 Fixes:
--
+- Search accepts 13 courts that were missing from its `court` choices, including the Alien Terrorist Removal Court (`atrc`) and the Trademark Trial and Appeal Board (`ttab`). [#463](https://github.com/freelawproject/courtlistener-api-client/issues/463)
 
 ### 2.3.2 - 2026-12-17
 

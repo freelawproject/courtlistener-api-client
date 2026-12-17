@@ -1001,6 +1001,42 @@ class SearchEndpoint(Endpoint):
                         "display_name": "Appellate Division of the Superior Court of California",
                     },
                     {
+                        "value": "calctapp1d",
+                        "display_name": "California Court of Appeal, 1st District",
+                    },
+                    {
+                        "value": "calctapp2d",
+                        "display_name": "California Court of Appeal, 2nd District",
+                    },
+                    {
+                        "value": "calctapp3d",
+                        "display_name": "California Court of Appeal, 3rd District",
+                    },
+                    {
+                        "value": "calctapp4d",
+                        "display_name": "California Court of Appeal, 4th District",
+                    },
+                    {
+                        "value": "calctapp4d1",
+                        "display_name": "California Court of Appeal, 4th District, Division 1",
+                    },
+                    {
+                        "value": "calctapp4d2",
+                        "display_name": "California Court of Appeal, 4th District, Division 2",
+                    },
+                    {
+                        "value": "calctapp4d3",
+                        "display_name": "California Court of Appeal, 4th District, Division 3",
+                    },
+                    {
+                        "value": "calctapp5d",
+                        "display_name": "California Court of Appeal, 5th District",
+                    },
+                    {
+                        "value": "calctapp6d",
+                        "display_name": "California Court of Appeal, 6th District",
+                    },
+                    {
                         "value": "calag",
                         "display_name": "California Attorney General Reports",
                     },
@@ -1546,6 +1582,10 @@ class SearchEndpoint(Endpoint):
                     {"value": "wyo", "display_name": "Wyoming Supreme Court"},
                     {"value": "guam", "display_name": "Supreme Court of Guam"},
                     {
+                        "value": "superctguam",
+                        "display_name": "Superior Court of Guam",
+                    },
+                    {
                         "value": "nmariana",
                         "display_name": "Supreme Court of The Commonwealth of The Northern Mariana Islands",
                     },
@@ -1714,6 +1754,10 @@ class SearchEndpoint(Endpoint):
                         "display_name": "Little Traverse Bay Bands of Odawa Indians Tribal Appellate Court",
                     },
                     {
+                        "value": "odawact",
+                        "display_name": "Little Traverse Bay Bands of Odawa Indians Tribal Court",
+                    },
+                    {
                         "value": "moheganctapp",
                         "display_name": "Mohegan Tribal Court of Appeals",
                     },
@@ -1798,6 +1842,10 @@ class SearchEndpoint(Endpoint):
                         "display_name": "United States Court of Federal Claims",
                     },
                     {
+                        "value": "ttab",
+                        "display_name": "Trademark Trial and Appeal Board",
+                    },
+                    {
                         "value": "tax",
                         "display_name": "United States Tax Court",
                     },
@@ -1828,6 +1876,10 @@ class SearchEndpoint(Endpoint):
                     {
                         "value": "fisc",
                         "display_name": "Foreign Intelligence Surveillance Court",
+                    },
+                    {
+                        "value": "atrc",
+                        "display_name": "United States Alien Terrorist Removal Court",
                     },
                     {
                         "value": "cit",
