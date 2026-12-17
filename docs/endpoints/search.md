@@ -25,7 +25,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `semantic` | boolean |  |  | Run `q` as an embedding-based search instead of keywords; better for conceptual questions. |
 | `case_name` | string |  |  |  |
@@ -52,7 +52,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -78,7 +78,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -104,7 +104,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -130,7 +130,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `name` | string |  |  |  |
 | `born_before` | string \| string (date) |  |  |  |
@@ -149,7 +149,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [470](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `case_name` | string |  |  |  |
 | `docket_number` | string |  |  |  |
@@ -162,7 +162,7 @@ client.search.list(type="o", **kwargs)
 
 ### `court`
 
-<details><summary>470 choices</summary>
+<details><summary>483 choices</summary>
 
 | Value | Label |
 |---|---|
@@ -404,6 +404,15 @@ client.search.list(type="o", **kwargs)
 | `"cal"` | California Supreme Court |
 | `"calctapp"` | California Court of Appeal |
 | `"calappdeptsuper"` | Appellate Division of the Superior Court of California |
+| `"calctapp1d"` | California Court of Appeal, 1st District |
+| `"calctapp2d"` | California Court of Appeal, 2nd District |
+| `"calctapp3d"` | California Court of Appeal, 3rd District |
+| `"calctapp4d"` | California Court of Appeal, 4th District |
+| `"calctapp4d1"` | California Court of Appeal, 4th District, Division 1 |
+| `"calctapp4d2"` | California Court of Appeal, 4th District, Division 2 |
+| `"calctapp4d3"` | California Court of Appeal, 4th District, Division 3 |
+| `"calctapp5d"` | California Court of Appeal, 5th District |
+| `"calctapp6d"` | California Court of Appeal, 6th District |
 | `"calag"` | California Attorney General Reports |
 | `"colo"` | Supreme Court of Colorado |
 | `"coloctapp"` | Colorado Court of Appeals |
@@ -553,6 +562,7 @@ client.search.list(type="o", **kwargs)
 | `"wisag"` | Wisconsin Attorney General Reports |
 | `"wyo"` | Wyoming Supreme Court |
 | `"guam"` | Supreme Court of Guam |
+| `"superctguam"` | Superior Court of Guam |
 | `"nmariana"` | Supreme Court of The Commonwealth of The Northern Mariana Islands |
 | `"cnmisuperct"` | Northern Mariana Islands Commonwealth Superior Court |
 | `"cnmitrialct"` | Northern Mariana Islands Commonwealth Trial Court |
@@ -595,6 +605,7 @@ client.search.list(type="o", **kwargs)
 | `"lrbottawactapp"` | Little River Band of Ottawa Indians Tribal Court of Appeals |
 | `"lrbottawact"` | Little River Band of Ottawa Indians Tribal Court |
 | `"odawactapp"` | Little Traverse Bay Bands of Odawa Indians Tribal Appellate Court |
+| `"odawact"` | Little Traverse Bay Bands of Odawa Indians Tribal Court |
 | `"moheganctapp"` | Mohegan Tribal Court of Appeals |
 | `"moheganct"` | Mohegan Trial Court |
 | `"mohegangct"` | Mohegan Gaming Disputes Trial Court |
@@ -616,6 +627,7 @@ client.search.list(type="o", **kwargs)
 | `"webchippewatr"` | White Earth Band of Chippewa Tribal Court |
 | `"asbca"` | Armed Services Board of Contract Appeals |
 | `"uscfc"` | United States Court of Federal Claims |
+| `"ttab"` | Trademark Trial and Appeal Board |
 | `"tax"` | United States Tax Court |
 | `"bia"` | Board of Immigration Appeals |
 | `"olc"` | Department of Justice Office of Legal Counsel |
@@ -624,6 +636,7 @@ client.search.list(type="o", **kwargs)
 | `"bva"` | Board of Veterans' Appeals |
 | `"fiscr"` | Foreign Intelligence Surveillance Court of Review |
 | `"fisc"` | Foreign Intelligence Surveillance Court |
+| `"atrc"` | United States Alien Terrorist Removal Court |
 | `"cit"` | United States Court of International Trade |
 | `"usjc"` | United States Judicial Conference Committee |
 | `"jpml"` | United States Judicial Panel on Multidistrict Litigation |
