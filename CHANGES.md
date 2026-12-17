@@ -11,6 +11,17 @@ Changes:
 -
 
 Fixes:
+-
+
+### 2.3.1 - 2026-12-17
+
+Features:
+-
+
+Changes:
+-
+
+Fixes:
 - `list` now accepts `fields` on endpoints that don't list their fields in their OPTIONS response: `scotus_docket_metadata`, `scotus_docket_entries`, `scotus_documents` and `visualizations_json`. The values aren't validated. [#457](https://github.com/freelawproject/courtlistener-api-client/issues/457)
 
 ### 2.3.0 - 2026-12-17
