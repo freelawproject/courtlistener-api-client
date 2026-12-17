@@ -465,3 +465,31 @@ class TestLookupOnChoiceField:
     def test_plain_values_still_work(self):
         courts = ENDPOINTS["courts"](jurisdiction="F,FS")
         assert courts.jurisdiction == ["F", "FS"]
+
+
+class TestFieldsWithoutChoices:
+    """Endpoints whose OPTIONS lists no fields take any `fields`."""
+
+    @pytest.mark.parametrize(
+        "fields",
+        [["id", "url"], "id,url", "id, url", "id url", {"in": "id,url"}],
+    )
+    def test_fields_are_split_but_not_validated(self, fields):
+        model = ENDPOINTS["scotus_documents"](fields=fields)
+        assert model.fields == "id,url"
+
+    def test_other_lookups_are_still_errors(self):
+        with pytest.raises(ValidationError, match="Invalid lookup"):
+            ENDPOINTS["scotus_documents"](fields__exact="id")
+
+    def test_every_endpoint_but_search_takes_fields(self):
+        without = {
+            name
+            for name, model in ENDPOINTS.items()
+            if "fields" not in model.model_fields
+        }
+        assert without == {
+            name
+            for name, model in ENDPOINTS.items()
+            if model.endpoint == "/search/"
+        }

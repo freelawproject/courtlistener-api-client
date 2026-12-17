@@ -705,7 +705,9 @@ def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
             filters["order_by"] = order_by
         endpoint_fields = {}
 
-        if fields:
+        # Every endpoint but search takes `fields`. Its values are only
+        # validated if OPTIONS lists the endpoint's fields.
+        if endpoint_options.get("endpoint") != "/search/":
             field_filter_choices = [
                 {"value": k, "display_name": v["label"]}
                 for k, v in fields.items()

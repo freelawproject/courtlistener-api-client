@@ -4,11 +4,13 @@
 
 ## GET
 
-Model: [`VisualizationsJsonEndpoint`](../../courtlistener/models/generated/endpoints/visualizations_json.py#L11)
+Model: [`VisualizationsJsonEndpoint`](../../courtlistener/models/generated/endpoints/visualizations_json.py#L17)
 
 ```python
 client.visualizations_json.get(item_id)
 client.visualizations_json.list(**kwargs)
 ```
 
-*No fields.*
+| Field | Type | Lookups | Choices | Description |
+|---|---|---|---|---|
+| `fields` | string \| array of string |  |  | Filter which fields are returned. |
