@@ -5,6 +5,17 @@
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+### 2.3.0 - 2026-12-17
+
+Features:
 - Add the Supreme Court endpoints: `client.scotus_docket_metadata`, `client.scotus_docket_entries` and `client.scotus_documents`. [#454](https://github.com/freelawproject/courtlistener-api-client/issues/454)
 
 Changes:
