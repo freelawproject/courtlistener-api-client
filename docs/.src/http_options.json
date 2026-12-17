@@ -25518,5 +25518,322 @@
       "multipart/form-data",
       "application/xml"
     ]
+  },
+  "scotus-docket-metadata": {
+    "name": "Scotus Docket Metadata List",
+    "description": "SCOTUS-specific docket metadata, hidden until its flag is enabled.",
+    "renders": [
+      "application/json",
+      "text/html",
+      "application/xml"
+    ],
+    "parses": [
+      "application/json",
+      "application/x-www-form-urlencoded",
+      "multipart/form-data",
+      "application/xml"
+    ],
+    "filters": {
+      "id": {
+        "type": "NumberFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range"
+        ]
+      },
+      "date_created": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "date_modified": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "capital_case": {
+        "type": "BooleanFilter",
+        "lookup_types": [
+          "exact"
+        ]
+      },
+      "date_discretionary_court_decision": {
+        "type": "DateFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day"
+        ]
+      },
+      "docket": {
+        "type": "RelatedFilter",
+        "lookup_types": "See available filters for 'Dockets'"
+      }
+    },
+    "ordering": [
+      "id",
+      "date_created",
+      "date_modified"
+    ]
+  },
+  "scotus-docket-entries": {
+    "name": "Scotus Docket Entry List",
+    "description": "SCOTUS docket entries, with their documents nested.",
+    "renders": [
+      "application/json",
+      "text/html",
+      "application/xml"
+    ],
+    "parses": [
+      "application/json",
+      "application/x-www-form-urlencoded",
+      "multipart/form-data",
+      "application/xml"
+    ],
+    "filters": {
+      "id": {
+        "type": "NumberFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range"
+        ]
+      },
+      "date_created": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "date_modified": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "date_filed": {
+        "type": "DateFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day"
+        ]
+      },
+      "entry_number": {
+        "type": "NumberFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "isnull"
+        ]
+      },
+      "docket": {
+        "type": "RelatedFilter",
+        "lookup_types": "See available filters for 'Dockets'"
+      },
+      "scotus_documents": {
+        "type": "RelatedFilter",
+        "lookup_types": "See available filters for 'Scotus Documents'"
+      }
+    },
+    "ordering": [
+      "id",
+      "date_created",
+      "date_modified"
+    ]
+  },
+  "scotus-documents": {
+    "name": "Scotus Document List",
+    "description": "Documents filed in SCOTUS docket entries.",
+    "renders": [
+      "application/json",
+      "text/html",
+      "application/xml"
+    ],
+    "parses": [
+      "application/json",
+      "application/x-www-form-urlencoded",
+      "multipart/form-data",
+      "application/xml"
+    ],
+    "filters": {
+      "id": {
+        "type": "NumberFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range"
+        ]
+      },
+      "date_created": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "date_modified": {
+        "type": "IsoDateTimeFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute",
+          "second"
+        ]
+      },
+      "sha1": {
+        "type": "CharFilter",
+        "lookup_types": [
+          "exact"
+        ]
+      },
+      "ocr_status": {
+        "type": "ChoiceFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range"
+        ],
+        "choices": [
+          {
+            "value": 1,
+            "display_name": "OCR Complete"
+          },
+          {
+            "value": 2,
+            "display_name": "OCR Not Necessary"
+          },
+          {
+            "value": 3,
+            "display_name": "OCR Failed"
+          },
+          {
+            "value": 4,
+            "display_name": "OCR Needed"
+          }
+        ]
+      },
+      "document_number": {
+        "type": "NumberFilter",
+        "lookup_types": [
+          "exact",
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "range",
+          "isnull"
+        ]
+      },
+      "is_available": {
+        "type": "BooleanFilter",
+        "lookup_types": [
+          "exact"
+        ]
+      },
+      "docket_entry": {
+        "type": "RelatedFilter",
+        "lookup_types": "See available filters for 'Scotus Docket Entrys'"
+      }
+    },
+    "ordering": [
+      "id",
+      "date_created",
+      "date_modified",
+      "document_number"
+    ]
   }
 }
