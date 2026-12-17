@@ -315,6 +315,14 @@ def multiple_choice_validator(
     for value in values_list:
         if isinstance(value, dict):
             raise unsupported_lookup_error(info.field_name, value)
+    if not choice_dict:
+        # No known choices to check against: only split the values.
+        return [
+            token
+            for value in values_list
+            for token in re.split(r"[,\s]+", str(value))
+            if token
+        ]
     valid_values: list[int | str] = []
     invalid_parts: list[Any] = []
     within = None

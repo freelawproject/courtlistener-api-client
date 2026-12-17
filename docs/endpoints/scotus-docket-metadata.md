@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`ScotusDocketMetadataEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_metadata.py#L19)
+Model: [`ScotusDocketMetadataEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_metadata.py#L21)
 
 ```python
 client.scotus_docket_metadata.get(item_id)
@@ -13,6 +13,7 @@ client.scotus_docket_metadata.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
+| `fields` | string \| array of string |  |  | Filter which fields are returned. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
 | `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
 | `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
