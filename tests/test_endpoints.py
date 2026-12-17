@@ -22,7 +22,6 @@ from courtlistener.sync_client.resource import ResourceIterator
 # require special parameters).
 SKIP_LIST = {
     "search",
-    "increment_event",
     "recap_fetch",
     "recap_query",
 }
