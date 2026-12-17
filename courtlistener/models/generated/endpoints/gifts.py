@@ -11,7 +11,6 @@ from pydantic import AfterValidator, BeforeValidator, Field
 from courtlistener.models.endpoint import Endpoint
 from courtlistener.models.generated.filters import Filter2, Filter4, Filter7
 from courtlistener.utils import (
-    choice_validator,
     comma_separated_post_validator,
     multiple_choice_validator,
     related_validator,
@@ -113,7 +112,7 @@ class GiftsEndpoint(Endpoint):
         BeforeValidator(related_validator),
     ]
     order_by: Annotated[
-        None | str,
+        None | str | list[str],
         Field(
             None,
             json_schema_extra={
@@ -139,5 +138,6 @@ class GiftsEndpoint(Endpoint):
                 ],
             },
         ),
-        BeforeValidator(choice_validator),
+        AfterValidator(comma_separated_post_validator),
+        BeforeValidator(multiple_choice_validator),
     ]

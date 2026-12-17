@@ -43,7 +43,7 @@ client.positions.list(**kwargs)
 | `location_state` | string | `iexact`, `istartswith`, `startswith` | [59](#location_state) | If not a court or school, the state where person worked. |
 | `court` | string |  |  | Related filter: pass a courts record's id, or a dict of courts sub-filters (sent as court__<subfilter> lookups). Not an enumerated choice field. |
 | `retention_events` | integer |  |  | Related filter: pass a retention-events record's id, or a dict of retention-events sub-filters (sent as retention_events__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [26](#order_by) |  |
+| `order_by` | string \| array of string |  | [26](#order_by) |  |
 
 ## Choices
 

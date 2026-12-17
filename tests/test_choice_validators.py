@@ -13,6 +13,9 @@ import pytest
 from pydantic import ValidationError
 
 from courtlistener.models import ENDPOINTS
+from courtlistener.models.generated.endpoints.docket_entries import (
+    DocketEntriesEndpoint,
+)
 from courtlistener.models.generated.endpoints.opinion_search import (
     OpinionSearchEndpoint,
 )
@@ -91,9 +94,9 @@ def test_no_multiple_choice_value_contains_whitespace():
     """Invariant the fallback relies on: on fields validated by
     `multiple_choice_validator`, choice VALUES never contain
     whitespace, so token-wise value matching can never collide with a
-    display name. (Single-choice fields like `order_by` legitimately
-    have values with spaces -- "score desc" -- and are exempt.) If
-    this ever fails, the space-separated fallback in
+    display name. (Single-choice fields like search's `order_by`
+    legitimately have values with spaces -- "score desc" -- and are
+    exempt.) If this ever fails, the space-separated fallback in
     `multiple_choice_validator` must be revisited.
     """
     checked = 0
@@ -493,3 +496,34 @@ class TestFieldsWithoutChoices:
             for name, model in ENDPOINTS.items()
             if model.endpoint == "/search/"
         }
+
+
+class TestMultipleOrderings:
+    """`order_by` takes several fields, except on search (#460)."""
+
+    @pytest.mark.parametrize(
+        "value,expected",
+        [
+            ("-date_filed", "-date_filed"),
+            ("-date_filed,-entry_number", "-date_filed,-entry_number"),
+            ("-date_filed, -entry_number", "-date_filed,-entry_number"),
+            (["-date_filed", "-entry_number"], "-date_filed,-entry_number"),
+            (["entry_number", "-date_filed"], "entry_number,-date_filed"),
+        ],
+    )
+    def test_fields_are_sent_comma_separated_in_order(self, value, expected):
+        assert DocketEntriesEndpoint(order_by=value).order_by == expected
+
+    def test_each_field_is_checked(self):
+        with pytest.raises(ValidationError, match="Invalid value '-bogus'"):
+            DocketEntriesEndpoint(order_by="-date_filed,-bogus")
+
+    def test_search_takes_one(self):
+        with pytest.raises(ValidationError, match="Invalid value"):
+            OpinionSearchEndpoint(
+                type="o", order_by="dateFiled desc,citeCount desc"
+            )
+        with pytest.raises(ValidationError, match="takes one value"):
+            OpinionSearchEndpoint(
+                type="o", order_by=["dateFiled desc", "citeCount desc"]
+            )

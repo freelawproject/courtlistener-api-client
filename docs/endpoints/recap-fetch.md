@@ -21,7 +21,7 @@ client.recap_fetch.list(**kwargs)
 | `pacer_case_id` | string \| array of string |  |  | The case ID provided by PACER for the case to update (must be used in combination with the court field). |
 | `docket_number` | string |  |  | The docket number of a case to update (must be used in combination with the court field). |
 | `recap_document` | integer \| array of integer |  |  |  |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

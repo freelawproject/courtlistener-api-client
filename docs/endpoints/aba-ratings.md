@@ -20,7 +20,7 @@ client.aba_ratings.list(**kwargs)
 | `year_rated` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  | The year of the rating. |
 | `rating` | string |  | [5](#rating) | The rating given to the person. |
 | `person` | integer |  |  |  |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

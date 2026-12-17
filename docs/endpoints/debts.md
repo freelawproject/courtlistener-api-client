@@ -22,7 +22,7 @@ client.debts.list(**kwargs)
 | `description` | string | `iexact`, `istartswith`, `startswith` |  | Description of the debt |
 | `value_code` | string |  | [11](#value_code) | Form code for the value of the judicial debt. |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this debt. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

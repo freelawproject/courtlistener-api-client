@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`DocketEntriesEndpoint`](../../courtlistener/models/generated/endpoints/docket_entries.py#L26)
+Model: [`DocketEntriesEndpoint`](../../courtlistener/models/generated/endpoints/docket_entries.py#L25)
 
 ```python
 client.docket_entries.get(item_id)
@@ -23,7 +23,7 @@ client.docket_entries.list(**kwargs)
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
 | `recap_documents` | integer |  |  | Related filter: pass a recap-documents record's id, or a dict of recap-documents sub-filters (sent as recap_documents__<subfilter> lookups). Not an enumerated choice field. |
 | `tags` | integer |  |  | The tags associated with the docket entry. |
-| `order_by` | string |  | [12](#order_by) |  |
+| `order_by` | string \| array of string |  | [12](#order_by) |  |
 
 ## Choices
 

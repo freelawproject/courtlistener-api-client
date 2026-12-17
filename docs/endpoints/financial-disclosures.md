@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`FinancialDisclosuresEndpoint`](../../courtlistener/models/generated/endpoints/financial_disclosures.py#L21)
+Model: [`FinancialDisclosuresEndpoint`](../../courtlistener/models/generated/endpoints/financial_disclosures.py#L20)
 
 ```python
 client.financial_disclosures.get(item_id)
@@ -28,7 +28,7 @@ client.financial_disclosures.list(**kwargs)
 | `positions` | integer |  |  | Related filter: pass a positions record's id, or a dict of positions sub-filters (sent as positions__<subfilter> lookups). Not an enumerated choice field. |
 | `reimbursements` | integer |  |  | Related filter: pass a reimbursements record's id, or a dict of reimbursements sub-filters (sent as reimbursements__<subfilter> lookups). Not an enumerated choice field. |
 | `spouse_incomes` | integer |  |  | Related filter: pass a spouse-incomes record's id, or a dict of spouse-incomes sub-filters (sent as spouse_incomes__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

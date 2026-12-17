@@ -24,7 +24,7 @@ client.investments.list(**kwargs)
 | `transaction_during_reporting_period` | string | `iexact`, `istartswith`, `startswith` |  | Transaction of investment during reporting period (ex. Buy, Sold) |
 | `transaction_value_code` | string |  | [11](#transaction_value_code) | Transaction value amount, as form code (ex. J (1-15,000)). |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this investment. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

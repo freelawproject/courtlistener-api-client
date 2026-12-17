@@ -24,7 +24,7 @@ client.retention_events.list(**kwargs)
 | `votes_no` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  | If votes are an integer, this is the number of votes opposed to a position. |
 | `unopposed` | boolean |  |  | Whether the position was unopposed at the time of retention. |
 | `won` | boolean |  |  | Whether the retention event was won. |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

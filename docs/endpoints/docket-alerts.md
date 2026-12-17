@@ -17,7 +17,7 @@ client.docket_alerts.list(**kwargs)
 | `id` | integer |  |  |  |
 | `alert_type` | integer |  | [2](#alert_type) | The subscription type assigned, Unsubscription or Subscription. |
 | `docket` | integer |  |  | The docket that we are subscribed to. |
-| `order_by` | string |  | [4](#order_by) |  |
+| `order_by` | string \| array of string |  | [4](#order_by) |  |
 
 ## POST
 

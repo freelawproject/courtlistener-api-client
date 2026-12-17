@@ -79,7 +79,7 @@ class DocketAlertsEndpoint(Endpoint):
         ),
     ]
     order_by: Annotated[
-        None | str,
+        None | str | list[str],
         Field(
             None,
             json_schema_extra={
@@ -103,5 +103,6 @@ class DocketAlertsEndpoint(Endpoint):
                 ],
             },
         ),
-        BeforeValidator(choice_validator),
+        AfterValidator(comma_separated_post_validator),
+        BeforeValidator(multiple_choice_validator),
     ]

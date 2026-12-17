@@ -22,7 +22,7 @@ client.educations.list(**kwargs)
 | `degree_level` | string |  | [12](#degree_level) | Normalized degree level, e.g. BA, JD. |
 | `person` | integer |  |  | Related filter: pass a people record's id, or a dict of people sub-filters (sent as person__<subfilter> lookups). Not an enumerated choice field. |
 | `school` | integer |  |  | Related filter: pass a schools record's id, or a dict of schools sub-filters (sent as school__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

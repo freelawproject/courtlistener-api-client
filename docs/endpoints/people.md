@@ -41,7 +41,7 @@ client.people.list(**kwargs)
 | `opinions_written` | integer |  |  | Related filter: pass a opinions record's id, or a dict of opinions sub-filters (sent as opinions_written__<subfilter> lookups). Not an enumerated choice field. |
 | `opinions_joined` | integer |  |  | Related filter: pass a opinions record's id, or a dict of opinions sub-filters (sent as opinions_joined__<subfilter> lookups). Not an enumerated choice field. |
 | `race` | string \| array of string |  | [8](#race) |  |
-| `order_by` | string |  | [12](#order_by) |  |
+| `order_by` | string \| array of string |  | [12](#order_by) |  |
 
 ## Choices
 

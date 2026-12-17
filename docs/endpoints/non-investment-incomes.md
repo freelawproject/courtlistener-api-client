@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`NonInvestmentIncomesEndpoint`](../../courtlistener/models/generated/endpoints/non_investment_incomes.py#L21)
+Model: [`NonInvestmentIncomesEndpoint`](../../courtlistener/models/generated/endpoints/non_investment_incomes.py#L20)
 
 ```python
 client.non_investment_incomes.get(item_id)
@@ -22,7 +22,7 @@ client.non_investment_incomes.list(**kwargs)
 | `source_type` | string | `iexact`, `istartswith`, `startswith` |  | Source and type of non-investment income for the judge (ex. Teaching a class at U. Miami). |
 | `income_amount` | string | `iexact`, `istartswith`, `startswith` |  | Amount earned by judge, often a number, but sometimes with explanatory text (e.g. 'Income at firm: $xyz'). |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this non-investment income. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

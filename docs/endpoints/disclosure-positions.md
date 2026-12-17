@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`DisclosurePositionsEndpoint`](../../courtlistener/models/generated/endpoints/disclosure_positions.py#L21)
+Model: [`DisclosurePositionsEndpoint`](../../courtlistener/models/generated/endpoints/disclosure_positions.py#L20)
 
 ```python
 client.disclosure_positions.get(item_id)
@@ -21,7 +21,7 @@ client.disclosure_positions.list(**kwargs)
 | `position` | string | `iexact`, `istartswith`, `startswith` |  | Position title (ex. Trustee). |
 | `organization_name` | string | `iexact`, `istartswith`, `startswith` |  | Name of organization or entity (ex. Trust #1). |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this financial position. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

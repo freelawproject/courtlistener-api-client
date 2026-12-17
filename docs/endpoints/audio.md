@@ -24,7 +24,7 @@ client.audio.list(**kwargs)
 | `stt_status` | integer | `gt`, `gte`, `lt`, `lte`, `range` | [6](#stt_status) | The status of the Speech to Text for this item? |
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
 | `source` | string \| array of string |  | [2](#source) | the source of the audio file, one of: C (court website), H (brad heath archive) |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

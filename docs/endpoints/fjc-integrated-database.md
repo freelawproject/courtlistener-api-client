@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`FjcIntegratedDatabaseEndpoint`](../../courtlistener/models/generated/endpoints/fjc_integrated_database.py#L23)
+Model: [`FjcIntegratedDatabaseEndpoint`](../../courtlistener/models/generated/endpoints/fjc_integrated_database.py#L22)
 
 ```python
 client.fjc_integrated_database.get(item_id)
@@ -35,7 +35,7 @@ client.fjc_integrated_database.list(**kwargs)
 | `disposition` | integer \| array of integer |  | [21](#disposition) | The manner in which the case was disposed of. |
 | `judgment` | integer \| array of integer |  | [4](#judgment) | Which party the cases was disposed in favor of. |
 | `pro_se` | integer \| array of integer |  | [4](#pro_se) | Which parties filed pro se? (See codebook for more details.) |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

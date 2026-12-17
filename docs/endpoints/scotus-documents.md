@@ -22,7 +22,7 @@ client.scotus_documents.list(**kwargs)
 | `document_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  |  |
 | `is_available` | boolean |  |  |  |
 | `docket_entry` | integer |  |  | Related filter: pass a scotus-docket-entries record's id, or a dict of scotus-docket-entries sub-filters (sent as docket_entry__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 
