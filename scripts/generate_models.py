@@ -23,6 +23,7 @@ RELATED_ENDPOINT_MAP = {
     "audio-files": "audio",
     "user-tags": "tags",
     "american-bar-association-ratings": "aba-ratings",
+    "scotus-docket-entrys": "scotus-docket-entries",
 }
 
 # Router-registered endpoints that don't fit the list/detail shape and

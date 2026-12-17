@@ -103,6 +103,15 @@ from courtlistener.models.generated.endpoints.retention_events import (
     RetentionEventsEndpoint,
 )
 from courtlistener.models.generated.endpoints.schools import SchoolsEndpoint
+from courtlistener.models.generated.endpoints.scotus_docket_entries import (
+    ScotusDocketEntriesEndpoint,
+)
+from courtlistener.models.generated.endpoints.scotus_docket_metadata import (
+    ScotusDocketMetadataEndpoint,
+)
+from courtlistener.models.generated.endpoints.scotus_documents import (
+    ScotusDocumentsEndpoint,
+)
 from courtlistener.models.generated.endpoints.search import SearchEndpoint
 from courtlistener.models.generated.endpoints.sources import SourcesEndpoint
 from courtlistener.models.generated.endpoints.spouse_incomes import (
@@ -160,6 +169,9 @@ __all__ = [
     "SpouseIncomesEndpoint",
     "AlertsEndpoint",
     "DocketAlertsEndpoint",
+    "ScotusDocketMetadataEndpoint",
+    "ScotusDocketEntriesEndpoint",
+    "ScotusDocumentsEndpoint",
     "OpinionSearchEndpoint",
     "RecapSearchEndpoint",
     "RecapDocumentSearchEndpoint",
@@ -211,6 +223,9 @@ ENDPOINTS: dict[str, type[Endpoint]] = {
     "spouse_incomes": SpouseIncomesEndpoint,
     "alerts": AlertsEndpoint,
     "docket_alerts": DocketAlertsEndpoint,
+    "scotus_docket_metadata": ScotusDocketMetadataEndpoint,
+    "scotus_docket_entries": ScotusDocketEntriesEndpoint,
+    "scotus_documents": ScotusDocumentsEndpoint,
     "opinion_search": OpinionSearchEndpoint,
     "recap_search": RecapSearchEndpoint,
     "recap_document_search": RecapDocumentSearchEndpoint,

@@ -429,6 +429,31 @@ class TestLookupOnChoiceField:
         msg = self.error_for("debts", value_code=["J", "K"])
         assert "value_code takes one value." in msg
 
+    @pytest.mark.parametrize(
+        "endpoint,lookup,value,expected",
+        [
+            ("scotus_documents", "ocr_status__gte", 3, {"gte": 3}),
+            (
+                "scotus_documents",
+                "ocr_status__range",
+                [1, 2],
+                {"range": (1, 2)},
+            ),
+            ("audio", "stt_status__lt", "2", {"lt": 2}),
+            ("people", "dob_state__startswith", "N", {"startswith": "N"}),
+        ],
+    )
+    def test_single_choice_supported_lookup(
+        self, endpoint, lookup, value, expected
+    ):
+        model = ENDPOINTS[endpoint](**{lookup: value})
+        field = getattr(model, lookup.split("__")[0])
+        assert field.model_dump(exclude_none=True) == expected
+
+    def test_single_choice_unsupported_lookup(self):
+        msg = self.error_for("scotus_documents", ocr_status__exact=3)
+        assert "Invalid lookup 'ocr_status__exact' for ocr_status" in msg
+
     def test_supported_in_lookup_still_works(self):
         # prayers `status` has an `in` filter, handled by in_pre_validator.
         assert ENDPOINTS["prayers"](status__in="1,2").status == {"in": "1,2"}

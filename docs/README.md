@@ -41,6 +41,9 @@ See the [quickstart](../README.md#quickstart) to get started and the [developer 
 | [`reimbursements`](./endpoints/reimbursements.md) | `client.reimbursements` | `get`, `list` |
 | [`retention-events`](./endpoints/retention-events.md) | `client.retention_events` | `get`, `list` |
 | [`schools`](./endpoints/schools.md) | `client.schools` | `get`, `list` |
+| [`scotus-docket-entries`](./endpoints/scotus-docket-entries.md) | `client.scotus_docket_entries` | `get`, `list` |
+| [`scotus-docket-metadata`](./endpoints/scotus-docket-metadata.md) | `client.scotus_docket_metadata` | `get`, `list` |
+| [`scotus-documents`](./endpoints/scotus-documents.md) | `client.scotus_documents` | `get`, `list` |
 | [`search`](./endpoints/search.md) | `client.search` | `list` |
 | [`sources`](./endpoints/sources.md) | `client.sources` | `get`, `list` |
 | [`spouse-incomes`](./endpoints/spouse-incomes.md) | `client.spouse_incomes` | `get`, `list` |
