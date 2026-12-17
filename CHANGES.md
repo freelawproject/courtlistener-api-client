@@ -5,6 +5,17 @@
 The following changes are not yet released, but are code complete:
 
 Features:
+-
+
+Changes:
+-
+
+Fixes:
+-
+
+### 2.3.2 - 2026-12-17
+
+Features:
 - `order_by` accepts several fields, as a comma-separated string or a list, such as `order_by=["-date_filed", "-entry_number"]`. Search still takes one. [#460](https://github.com/freelawproject/courtlistener-api-client/issues/460)
 
 Changes:
