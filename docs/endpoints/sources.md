@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`SourcesEndpoint`](../../courtlistener/models/generated/endpoints/sources.py#L20)
+Model: [`SourcesEndpoint`](../../courtlistener/models/generated/endpoints/sources.py#L19)
 
 ```python
 client.sources.get(item_id)
@@ -17,7 +17,7 @@ client.sources.list(**kwargs)
 | `id` | integer |  |  |  |
 | `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The last moment when the item was modified. A value in year 1750 indicates the value is unknown |
 | `person` | integer |  |  |  |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

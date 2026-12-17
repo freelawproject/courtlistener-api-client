@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`ScotusDocketEntriesEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_entries.py#L26)
+Model: [`ScotusDocketEntriesEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_entries.py#L25)
 
 ```python
 client.scotus_docket_entries.get(item_id)
@@ -21,7 +21,7 @@ client.scotus_docket_entries.list(**kwargs)
 | `entry_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  |  |
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
 | `scotus_documents` | integer |  |  | Related filter: pass a scotus-documents record's id, or a dict of scotus-documents sub-filters (sent as scotus_documents__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

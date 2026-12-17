@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`CourtsEndpoint`](../../courtlistener/models/generated/endpoints/courts.py#L26)
+Model: [`CourtsEndpoint`](../../courtlistener/models/generated/endpoints/courts.py#L25)
 
 ```python
 client.courts.get(item_id)
@@ -28,7 +28,7 @@ client.courts.list(**kwargs)
 | `dockets` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as dockets__<subfilter> lookups). Not an enumerated choice field. |
 | `jurisdiction` | string \| array of string |  | [23](#jurisdiction) | the jurisdiction of the court, one of: F (Federal Appellate), FD (Federal District), FB (Federal Bankruptcy), FBP (Federal Bankruptcy Panel), FS (Federal Special), S (State Supreme), SA (State Appellate), ST (State Trial), SS (State Special), TRS (Tribal Supreme), TRA (Tribal Appellate), TRT (Tribal Trial), TRX (Tribal Special), TS (Territory Supreme), TA (Territory Appellate), TT (Territory Trial), TSP (Territory Special), SAG (State Attorney General), MA (Military Appellate), MT (Military Trial), C (Committee), I (International), T (Testing) |
 | `parent_court` | string |  |  | Parent court for subdivisions |
-| `order_by` | string |  | [10](#order_by) |  |
+| `order_by` | string \| array of string |  | [10](#order_by) |  |
 
 ## Choices
 

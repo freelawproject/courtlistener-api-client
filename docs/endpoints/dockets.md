@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`DocketsEndpoint`](../../courtlistener/models/generated/endpoints/dockets.py#L30)
+Model: [`DocketsEndpoint`](../../courtlistener/models/generated/endpoints/dockets.py#L29)
 
 ```python
 client.dockets.get(item_id)
@@ -35,7 +35,7 @@ client.dockets.list(**kwargs)
 | `referred_to` | integer |  |  | Related filter: pass a people record's id, or a dict of people sub-filters (sent as referred_to__<subfilter> lookups). Not an enumerated choice field. |
 | `parties` | integer |  |  | Related filter: pass a parties record's id, or a dict of parties sub-filters (sent as parties__<subfilter> lookups). Not an enumerated choice field. |
 | `tags` | integer |  |  | The tags associated with the docket. |
-| `order_by` | string |  | [14](#order_by) |  |
+| `order_by` | string \| array of string |  | [14](#order_by) |  |
 
 ## Choices
 

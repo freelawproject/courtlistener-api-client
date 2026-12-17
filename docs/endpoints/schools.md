@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`SchoolsEndpoint`](../../courtlistener/models/generated/endpoints/schools.py#L21)
+Model: [`SchoolsEndpoint`](../../courtlistener/models/generated/endpoints/schools.py#L20)
 
 ```python
 client.schools.get(item_id)
@@ -20,7 +20,7 @@ client.schools.list(**kwargs)
 | `name` | string | `iexact`, `istartswith`, `startswith` |  | The name of the school or alias |
 | `ein` | integer |  |  | The EIN assigned by the IRS |
 | `educations` | integer |  |  | Related filter: pass a educations record's id, or a dict of educations sub-filters (sent as educations__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

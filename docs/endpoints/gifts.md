@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`GiftsEndpoint`](../../courtlistener/models/generated/endpoints/gifts.py#L21)
+Model: [`GiftsEndpoint`](../../courtlistener/models/generated/endpoints/gifts.py#L20)
 
 ```python
 client.gifts.get(item_id)
@@ -22,7 +22,7 @@ client.gifts.list(**kwargs)
 | `value` | string | `iexact`, `istartswith`, `startswith` |  | Value of the judicial gift, (ex. $1,199.00) |
 | `redacted` | boolean |  |  | Does the gift row contain redaction(s)? |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this gift. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

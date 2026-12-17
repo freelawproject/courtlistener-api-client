@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`SpouseIncomesEndpoint`](../../courtlistener/models/generated/endpoints/spouse_incomes.py#L21)
+Model: [`SpouseIncomesEndpoint`](../../courtlistener/models/generated/endpoints/spouse_incomes.py#L20)
 
 ```python
 client.spouse_incomes.get(item_id)
@@ -21,7 +21,7 @@ client.spouse_incomes.list(**kwargs)
 | `date_raw` | string | `iexact`, `istartswith`, `startswith` |  | Date of spousal income (ex. 2011). |
 | `source_type` | string | `iexact`, `istartswith`, `startswith` |  | Source and type of income of judicial spouse (ex. Salary from Bank job). |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this spouse income. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`TagsEndpoint`](../../courtlistener/models/generated/endpoints/tags.py#L19)
+Model: [`TagsEndpoint`](../../courtlistener/models/generated/endpoints/tags.py#L18)
 
 ```python
 client.tags.get(item_id)
@@ -18,7 +18,7 @@ client.tags.list(**kwargs)
 | `user` | integer |  |  |  |
 | `name` | string | `iexact`, `istartswith`, `startswith` |  | The name of the tag |
 | `published` | boolean |  |  | Whether the tag has been shared publicly. |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## POST
 

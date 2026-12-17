@@ -27,7 +27,7 @@ client.recap_documents.list(**kwargs)
 | `is_free_on_pacer` | boolean |  |  | Is this item freely available as an opinion on PACER? |
 | `docket_entry` | integer |  |  | Related filter: pass a docket-entries record's id, or a dict of docket-entries sub-filters (sent as docket_entry__<subfilter> lookups). Not an enumerated choice field. |
 | `tags` | integer |  |  | Related filter: pass a tags record's id, or a dict of tags sub-filters (sent as tags__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
 

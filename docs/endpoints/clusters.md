@@ -32,7 +32,7 @@ client.clusters.list(**kwargs)
 | `sub_opinions` | integer |  |  | Related filter: pass a opinions record's id, or a dict of opinions sub-filters (sent as sub_opinions__<subfilter> lookups). Not an enumerated choice field. |
 | `source` | string \| array of string |  | [29](#source) | the source of the cluster, one of: C (court website), R (public.resource.org), CR (court website merged with resource.org), L (lawbox), LC (lawbox merged with court), LR (lawbox merged with resource.org), M (manual input), A (internet archive), Z (columbia archive), ZC (columbia merged with court), ZL (columbia merged with lawbox), ZLC (columbia merged with lawbox and court), U (Harvard, Library Innovation Lab Case Law Access Project), CU (court website merged with Harvard), D (direct court input), Q (2020 anonymous database), CRU (court website merged with public.resource.org and Harvard), LU (lawbox merged with Harvard), LCU (Lawbox merged with court website and Harvard), LRU (Lawbox merged with public.resource.org and with Harvard), LCRU (Lawbox merged with court website, public.resource.org and Harvard), MU (Manual input merged with Harvard), RU (public.resource.org merged with Harvard), ZU (columbia archive merged with Harvard), ZLU (columbia archive merged with Lawbox and Harvard), ZCU (columbia archive merged with court website and Harvard), ZLCU (columbia archive merged with lawbox, court website and Harvard), G (recap), S (scanning project) |
 | `citations` | object |  |  |  |
-| `order_by` | string |  | [12](#order_by) |  |
+| `order_by` | string \| array of string |  | [12](#order_by) |  |
 
 ## Choices
 

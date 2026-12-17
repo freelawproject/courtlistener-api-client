@@ -560,7 +560,7 @@ def get_orderings(endpoint_options: dict[str, Any]) -> dict[str, Any] | None:
         )
     if choices:
         return {
-            "type": "ChoiceFilter",
+            "type": "MultipleChoiceStringFilter",
             "choices": choices,
         }
     return None

@@ -22,7 +22,7 @@ client.political_affiliations.list(**kwargs)
 | `political_party` | string |  | [10](#political_party) | The political party the person is affiliated with. |
 | `source` | string |  | [3](#source) | The source of the political affiliation -- where it is documented that this affiliation exists. |
 | `person` | integer |  |  |  |
-| `order_by` | string |  | [10](#order_by) |  |
+| `order_by` | string \| array of string |  | [10](#order_by) |  |
 
 ## Choices
 

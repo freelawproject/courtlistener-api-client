@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`OpinionsEndpoint`](../../courtlistener/models/generated/endpoints/opinions.py#L21)
+Model: [`OpinionsEndpoint`](../../courtlistener/models/generated/endpoints/opinions.py#L20)
 
 ```python
 client.opinions.get(item_id)
@@ -24,7 +24,7 @@ client.opinions.list(**kwargs)
 | `author` | integer |  |  | Related filter: pass a people record's id, or a dict of people sub-filters (sent as author__<subfilter> lookups). Not an enumerated choice field. |
 | `joined_by` | integer |  |  | Related filter: pass a people record's id, or a dict of people sub-filters (sent as joined_by__<subfilter> lookups). Not an enumerated choice field. |
 | `type` | string \| array of string |  | [13](#type) |  |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

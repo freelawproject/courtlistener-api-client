@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`PrayersEndpoint`](../../courtlistener/models/generated/endpoints/prayers.py#L21)
+Model: [`PrayersEndpoint`](../../courtlistener/models/generated/endpoints/prayers.py#L20)
 
 ```python
 client.prayers.get(item_id)
@@ -17,7 +17,7 @@ client.prayers.list(**kwargs)
 | `user` | integer |  |  |  |
 | `recap_document` | integer |  |  | The document you're praying for. |
 | `status` | integer \| array of integer |  | [2](#status) | Whether the prayer has been granted or is still waiting. |
-| `order_by` | string |  | [2](#order_by) |  |
+| `order_by` | string \| array of string |  | [2](#order_by) |  |
 
 ## POST
 

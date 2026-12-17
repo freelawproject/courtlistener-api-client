@@ -16,7 +16,6 @@ from courtlistener.models.generated.filters import (
     Filter7,
 )
 from courtlistener.utils import (
-    choice_validator,
     comma_separated_post_validator,
     multiple_choice_validator,
     related_validator,
@@ -143,7 +142,7 @@ class DocketEntriesEndpoint(Endpoint):
         BeforeValidator(related_validator),
     ]
     order_by: Annotated[
-        None | str,
+        None | str | list[str],
         Field(
             None,
             json_schema_extra={
@@ -193,5 +192,6 @@ class DocketEntriesEndpoint(Endpoint):
                 ],
             },
         ),
-        BeforeValidator(choice_validator),
+        AfterValidator(comma_separated_post_validator),
+        BeforeValidator(multiple_choice_validator),
     ]

@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`ReimbursementsEndpoint`](../../courtlistener/models/generated/endpoints/reimbursements.py#L21)
+Model: [`ReimbursementsEndpoint`](../../courtlistener/models/generated/endpoints/reimbursements.py#L20)
 
 ```python
 client.reimbursements.get(item_id)
@@ -24,7 +24,7 @@ client.reimbursements.list(**kwargs)
 | `purpose` | string | `iexact`, `istartswith`, `startswith` |  | Purpose of the reimbursement (ex. Baseball announcer). |
 | `items_paid_or_provided` | string | `iexact`, `istartswith`, `startswith` |  | Items reimbursed (ex. Room, Airfare). |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this reimbursement. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

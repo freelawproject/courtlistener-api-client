@@ -132,7 +132,7 @@ class DebtsEndpoint(Endpoint):
         BeforeValidator(related_validator),
     ]
     order_by: Annotated[
-        None | str,
+        None | str | list[str],
         Field(
             None,
             json_schema_extra={
@@ -158,5 +158,6 @@ class DebtsEndpoint(Endpoint):
                 ],
             },
         ),
-        BeforeValidator(choice_validator),
+        AfterValidator(comma_separated_post_validator),
+        BeforeValidator(multiple_choice_validator),
     ]

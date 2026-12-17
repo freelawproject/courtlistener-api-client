@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`ScotusDocketMetadataEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_metadata.py#L21)
+Model: [`ScotusDocketMetadataEndpoint`](../../courtlistener/models/generated/endpoints/scotus_docket_metadata.py#L20)
 
 ```python
 client.scotus_docket_metadata.get(item_id)
@@ -20,7 +20,7 @@ client.scotus_docket_metadata.list(**kwargs)
 | `capital_case` | boolean |  |  |  |
 | `date_discretionary_court_decision` | string (date) | `day`, `gt`, `gte`, `lt`, `lte`, `month`, `range`, `year` |  |  |
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

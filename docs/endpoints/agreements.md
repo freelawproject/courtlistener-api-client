@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`AgreementsEndpoint`](../../courtlistener/models/generated/endpoints/agreements.py#L21)
+Model: [`AgreementsEndpoint`](../../courtlistener/models/generated/endpoints/agreements.py#L20)
 
 ```python
 client.agreements.get(item_id)
@@ -21,7 +21,7 @@ client.agreements.list(**kwargs)
 | `parties_and_terms` | string | `iexact`, `istartswith`, `startswith` |  | Parties and terms of agreement (ex. Board Member NY Ballet) |
 | `date_raw` | string | `iexact`, `istartswith`, `startswith` |  | Date of judicial agreement. |
 | `financial_disclosure` | integer |  |  | The financial disclosure associated with this agreement. |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 

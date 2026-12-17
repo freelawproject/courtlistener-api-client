@@ -18,7 +18,7 @@ client.alerts.list(**kwargs)
 | `name` | string | `iexact`, `istartswith`, `startswith` |  |  |
 | `query` | string | `iexact`, `istartswith`, `startswith` |  |  |
 | `rate` | string |  | [5](#rate) |  |
-| `order_by` | string |  | [8](#order_by) |  |
+| `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## POST
 

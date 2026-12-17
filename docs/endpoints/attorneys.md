@@ -4,7 +4,7 @@
 
 ## GET
 
-Model: [`AttorneysEndpoint`](../../courtlistener/models/generated/endpoints/attorneys.py#L21)
+Model: [`AttorneysEndpoint`](../../courtlistener/models/generated/endpoints/attorneys.py#L20)
 
 ```python
 client.attorneys.get(item_id)
@@ -21,7 +21,7 @@ client.attorneys.list(**kwargs)
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
 | `parties_represented` | integer |  |  | Related filter: pass a parties record's id, or a dict of parties sub-filters (sent as parties_represented__<subfilter> lookups). Not an enumerated choice field. |
 | `filter_nested_results` | boolean |  |  |  |
-| `order_by` | string |  | [6](#order_by) |  |
+| `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
 
