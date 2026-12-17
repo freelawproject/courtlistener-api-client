@@ -44,9 +44,6 @@ from courtlistener.models.generated.endpoints.fjc_integrated_database import (
     FjcIntegratedDatabaseEndpoint,
 )
 from courtlistener.models.generated.endpoints.gifts import GiftsEndpoint
-from courtlistener.models.generated.endpoints.increment_event import (
-    IncrementEventEndpoint,
-)
 from courtlistener.models.generated.endpoints.investments import (
     InvestmentsEndpoint,
 )
@@ -155,7 +152,6 @@ __all__ = [
     "TagsEndpoint",
     "DocketTagsEndpoint",
     "PrayersEndpoint",
-    "IncrementEventEndpoint",
     "VisualizationsJsonEndpoint",
     "VisualizationsEndpoint",
     "AgreementsEndpoint",
@@ -209,7 +205,6 @@ ENDPOINTS: dict[str, type[Endpoint]] = {
     "tags": TagsEndpoint,
     "docket_tags": DocketTagsEndpoint,
     "prayers": PrayersEndpoint,
-    "increment_event": IncrementEventEndpoint,
     "visualizations_json": VisualizationsJsonEndpoint,
     "visualizations": VisualizationsEndpoint,
     "agreements": AgreementsEndpoint,

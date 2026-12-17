@@ -8,7 +8,7 @@ Features:
 -
 
 Changes:
--
+- Remove `client.increment_event`, whose `list` and `get` always failed because the endpoint only accepts POST. [#468](https://github.com/freelawproject/courtlistener-api-client/issues/468)
 
 Fixes:
 -

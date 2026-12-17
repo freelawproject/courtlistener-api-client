@@ -24,7 +24,6 @@ See the [quickstart](../README.md#quickstart) to get started and the [developer 
 | [`financial-disclosures`](./endpoints/financial-disclosures.md) | `client.financial_disclosures` | `get`, `list` |
 | [`fjc-integrated-database`](./endpoints/fjc-integrated-database.md) | `client.fjc_integrated_database` | `get`, `list` |
 | [`gifts`](./endpoints/gifts.md) | `client.gifts` | `get`, `list` |
-| [`increment-event`](./endpoints/increment-event.md) | `client.increment_event` | `get`, `list` |
 | [`investments`](./endpoints/investments.md) | `client.investments` | `get`, `list` |
 | [`non-investment-incomes`](./endpoints/non-investment-incomes.md) | `client.non_investment_incomes` | `get`, `list` |
 | [`opinions-cited`](./endpoints/opinions-cited.md) | `client.opinions_cited` | `get`, `list` |
