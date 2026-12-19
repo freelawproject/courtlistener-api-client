@@ -5,7 +5,7 @@
 The following changes are not yet released, but are code complete:
 
 Features:
--
+- A new workflow monitors PyPi for malicious packages. Incredibly we already have one. This will run nightly to see if any others pop up.
 
 Changes:
 - Remove `client.increment_event`, whose `list` and `get` always failed because the endpoint only accepts POST. [#468](https://github.com/freelawproject/courtlistener-api-client/issues/468)
@@ -368,4 +368,3 @@ Fixes:
 ### 0.0.1 - 2026-02-20
 
 - Initial release.
-
