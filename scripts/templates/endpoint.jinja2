@@ -34,6 +34,9 @@ class {{ endpoint.class_name }}(Endpoint):
     endpoint: ClassVar[str] = "{{ endpoint.endpoint }}"
     endpoint_id: ClassVar[str] = "{{ endpoint.id }}"
     endpoint_name: ClassVar[str] = "{{ endpoint.name }}"
+{% if endpoint.nested_fields %}
+    nested_fields: ClassVar[tuple[str, ...]] = {{ endpoint.nested_fields }}
+{% endif %}
 
 {% for field in endpoint.fields.values() %}
 {% if field.literal_value %}

@@ -28,12 +28,33 @@ class ScotusDocketEntriesEndpoint(Endpoint):
     endpoint: ClassVar[str] = "/scotus-docket-entries/"
     endpoint_id: ClassVar[str] = "scotus-docket-entries"
     endpoint_name: ClassVar[str] = "Scotus Docket Entries"
+    nested_fields: ClassVar[tuple[str, ...]] = (
+        "scotus_documents__resource_uri",
+        "scotus_documents__id",
+        "scotus_documents__absolute_url",
+        "scotus_documents__is_available",
+        "scotus_documents__date_created",
+        "scotus_documents__date_modified",
+        "scotus_documents__sha1",
+        "scotus_documents__page_count",
+        "scotus_documents__file_size",
+        "scotus_documents__filepath_local",
+        "scotus_documents__filepath_ia",
+        "scotus_documents__ia_upload_failure_count",
+        "scotus_documents__thumbnail",
+        "scotus_documents__thumbnail_status",
+        "scotus_documents__ocr_status",
+        "scotus_documents__description",
+        "scotus_documents__document_number",
+        "scotus_documents__attachment_number",
+        "scotus_documents__url",
+    )
 
     fields: Annotated[
         None | str | list[str],
         Field(
             None,
-            description="Filter which fields are returned.",
+            description="Filter which fields are returned. Use `__` for a nested record\u0027s fields, such as `scotus_documents__id`.",
             json_schema_extra={
                 "choices": [
                     {"value": "resource_uri", "display_name": "Resource uri"},

@@ -39,6 +39,24 @@ EXCLUDED_ENDPOINTS = {
     "scrapers/scotus-email",
 }
 
+# Nested records whose fields can be selected, like `recap_documents__id`.
+# The API returns other nested records whole or leaves them out, and OPTIONS
+# doesn't say which.
+NESTED_RECORDS = {
+    "docket-entries": ["recap_documents"],
+    "financial-disclosures": [
+        "agreements",
+        "debts",
+        "investments",
+        "non_investment_incomes",
+        "positions",
+        "reimbursements",
+        "spouse_incomes",
+    ],
+    "people": ["educations"],
+    "scotus-docket-entries": ["scotus_documents"],
+}
+
 
 COURT_CHOICES = json.loads(
     Path(BASE_DIR / "scripts" / "court_choices.json").read_text()
@@ -689,6 +707,15 @@ def get_types_and_validators(
     return python_types, validators
 
 
+def get_nested_fields(endpoint_id: str, fields: dict[str, Any]) -> list[str]:
+    """List the nested field names an endpoint takes in `fields`."""
+    return [
+        f"{record}__{name}"
+        for record in NESTED_RECORDS.get(endpoint_id, [])
+        for name in fields[record]["child"]["children"]
+    ]
+
+
 def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
     # Load options from cache or API
     if use_cache and HTTP_OPTIONS_PATH.exists():
@@ -711,6 +738,7 @@ def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
         order_by = get_orderings(endpoint_options)
         if order_by:
             filters["order_by"] = order_by
+        nested_fields = get_nested_fields(endpoint_id, fields)
         endpoint_fields = {}
 
         # Every endpoint but search takes `fields`. Its values are only
@@ -720,11 +748,17 @@ def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
                 {"value": k, "display_name": v["label"]}
                 for k, v in fields.items()
             ]
+            fields_description = "Filter which fields are returned."
+            if nested_fields:
+                fields_description += (
+                    " Use `__` for a nested record's fields, "
+                    f"such as `{NESTED_RECORDS[endpoint_id][0]}__id`."
+                )
             filters = {
                 "fields": {
                     "type": "MultipleChoiceStringFilter",
                     "choices": field_filter_choices,
-                    "description": "Filter which fields are returned.",
+                    "description": fields_description,
                 },
                 **filters,
             }
@@ -771,6 +805,7 @@ def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
             "name": name,
             "description": description,
             "attr_name": attr_name,
+            "nested_fields": tuple(nested_fields),
             "class_name": to_title_case(endpoint_id) + "Endpoint",
             "fields": endpoint_fields,
         }

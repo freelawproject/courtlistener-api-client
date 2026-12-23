@@ -91,10 +91,11 @@ def validate_model_fields(
                 for choice in choices:
                     if isinstance(choice, dict):
                         values.append(choice["value"])
-                invalid_fields = [f for f in fields if f not in values]
+                known = [*values, *model.nested_fields]
+                invalid_fields = [f for f in fields if f not in known]
                 if invalid_fields:
                     suggestions = "".join(
-                        did_you_mean(f, values) for f in invalid_fields
+                        did_you_mean(f, known) for f in invalid_fields
                     ) + filter_only_hint(model, invalid_fields)
                     raise InvalidFieldsError(
                         f"Invalid fields: {invalid_fields}.{suggestions}\n"
@@ -157,7 +158,12 @@ def get_choice_dict_from_info(
     field = model.model_fields[str(info.field_name)]
     extra = json_schema_extra(field)
     choices = extra.get("choices", [])
-    return {choice["value"]: choice["display_name"] for choice in choices}
+    choice_dict = {
+        choice["value"]: choice["display_name"] for choice in choices
+    }
+    if info.field_name == "fields":
+        choice_dict |= {name: name for name in model.nested_fields}
+    return choice_dict
 
 
 def get_valid_choice(

@@ -29,12 +29,23 @@ class PeopleEndpoint(Endpoint):
     endpoint: ClassVar[str] = "/people/"
     endpoint_id: ClassVar[str] = "people"
     endpoint_name: ClassVar[str] = "People"
+    nested_fields: ClassVar[tuple[str, ...]] = (
+        "educations__resource_uri",
+        "educations__id",
+        "educations__school",
+        "educations__person",
+        "educations__date_created",
+        "educations__date_modified",
+        "educations__degree_level",
+        "educations__degree_detail",
+        "educations__degree_year",
+    )
 
     fields: Annotated[
         None | str | list[str],
         Field(
             None,
-            description="Filter which fields are returned.",
+            description="Filter which fields are returned. Use `__` for a nested record\u0027s fields, such as `educations__id`.",
             json_schema_extra={
                 "choices": [
                     {"value": "resource_uri", "display_name": "Resource uri"},

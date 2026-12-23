@@ -28,12 +28,40 @@ class DocketEntriesEndpoint(Endpoint):
     endpoint: ClassVar[str] = "/docket-entries/"
     endpoint_id: ClassVar[str] = "docket-entries"
     endpoint_name: ClassVar[str] = "Docket Entries"
+    nested_fields: ClassVar[tuple[str, ...]] = (
+        "recap_documents__resource_uri",
+        "recap_documents__id",
+        "recap_documents__tags",
+        "recap_documents__absolute_url",
+        "recap_documents__date_created",
+        "recap_documents__date_modified",
+        "recap_documents__sha1",
+        "recap_documents__page_count",
+        "recap_documents__file_size",
+        "recap_documents__filepath_local",
+        "recap_documents__filepath_ia",
+        "recap_documents__ia_upload_failure_count",
+        "recap_documents__thumbnail",
+        "recap_documents__thumbnail_status",
+        "recap_documents__plain_text",
+        "recap_documents__ocr_status",
+        "recap_documents__date_upload",
+        "recap_documents__document_number",
+        "recap_documents__attachment_number",
+        "recap_documents__pacer_doc_id",
+        "recap_documents__is_available",
+        "recap_documents__is_free_on_pacer",
+        "recap_documents__is_sealed",
+        "recap_documents__document_type",
+        "recap_documents__description",
+        "recap_documents__acms_document_guid",
+    )
 
     fields: Annotated[
         None | str | list[str],
         Field(
             None,
-            description="Filter which fields are returned.",
+            description="Filter which fields are returned. Use `__` for a nested record\u0027s fields, such as `recap_documents__id`.",
             json_schema_extra={
                 "choices": [
                     {"value": "resource_uri", "display_name": "Resource uri"},

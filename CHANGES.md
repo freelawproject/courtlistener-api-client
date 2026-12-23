@@ -12,6 +12,7 @@ Changes:
 
 Fixes:
 - `fields` is validated on `scotus_docket_metadata`, `scotus_docket_entries`, `scotus_documents` and `visualizations_json`. [#467](https://github.com/freelawproject/courtlistener-api-client/issues/467)
+- `fields` accepts the fields of nested records, such as `recap_documents__id`. [#473](https://github.com/freelawproject/courtlistener-api-client/issues/473)
 
 ### 2.3.3 - 2026-12-17
 
