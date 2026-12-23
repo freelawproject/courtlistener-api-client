@@ -11,7 +11,7 @@ Changes:
 - Remove `client.increment_event`, whose `list` and `get` always failed because the endpoint only accepts POST. [#468](https://github.com/freelawproject/courtlistener-api-client/issues/468)
 
 Fixes:
--
+- `fields` is validated on `scotus_docket_metadata`, `scotus_docket_entries`, `scotus_documents` and `visualizations_json`. [#467](https://github.com/freelawproject/courtlistener-api-client/issues/467)
 
 ### 2.3.3 - 2026-12-17
 

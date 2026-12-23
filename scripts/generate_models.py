@@ -513,7 +513,6 @@ def load_search_options():
 
         search_options[endpoint_id] = {
             "endpoint": "/search/",
-            "actions": {"POST": {}},
             "filters": {
                 "type": type_filter,
                 **filters,
@@ -707,7 +706,7 @@ def get_endpoint_data(use_cache: bool = True) -> dict[str, Any]:
     for endpoint_id, endpoint_options in options.items():
         if endpoint_id in CUSTOM_ENDPOINTS | EXCLUDED_ENDPOINTS:
             continue
-        fields = endpoint_options.get("actions", {}).get("POST", {})
+        fields = endpoint_options.get("fields", {})
         filters = endpoint_options.get("filters", {})
         order_by = get_orderings(endpoint_options)
         if order_by:
