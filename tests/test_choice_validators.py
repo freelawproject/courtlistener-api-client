@@ -470,14 +470,14 @@ class TestLookupOnChoiceField:
         assert courts.jurisdiction == ["F", "FS"]
 
 
-class TestFieldsWithoutChoices:
-    """Endpoints whose OPTIONS lists no fields take any `fields`."""
+class TestFields:
+    """Every endpoint but search takes `fields` and checks its values."""
 
     @pytest.mark.parametrize(
         "fields",
         [["id", "url"], "id,url", "id, url", "id url", {"in": "id,url"}],
     )
-    def test_fields_are_split_but_not_validated(self, fields):
+    def test_fields_are_split(self, fields):
         model = ENDPOINTS["scotus_documents"](fields=fields)
         assert model.fields == "id,url"
 
@@ -496,6 +496,12 @@ class TestFieldsWithoutChoices:
             for name, model in ENDPOINTS.items()
             if model.endpoint == "/search/"
         }
+
+    def test_field_names_are_known_for_every_endpoint(self):
+        for name, model in ENDPOINTS.items():
+            if model.endpoint != "/search/":
+                extra = model.model_fields["fields"].json_schema_extra
+                assert extra and extra["choices"], name
 
 
 class TestMultipleOrderings:

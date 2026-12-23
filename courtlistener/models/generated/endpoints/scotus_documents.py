@@ -30,6 +30,49 @@ class ScotusDocumentsEndpoint(Endpoint):
         Field(
             None,
             description="Filter which fields are returned.",
+            json_schema_extra={
+                "choices": [
+                    {"value": "resource_uri", "display_name": "Resource uri"},
+                    {"value": "id", "display_name": "Id"},
+                    {"value": "absolute_url", "display_name": "Absolute url"},
+                    {"value": "is_available", "display_name": "Is available"},
+                    {"value": "date_created", "display_name": "Date created"},
+                    {
+                        "value": "date_modified",
+                        "display_name": "Date modified",
+                    },
+                    {"value": "sha1", "display_name": "Sha1"},
+                    {"value": "page_count", "display_name": "Page count"},
+                    {"value": "file_size", "display_name": "File size"},
+                    {
+                        "value": "filepath_local",
+                        "display_name": "Filepath local",
+                    },
+                    {"value": "filepath_ia", "display_name": "Filepath ia"},
+                    {
+                        "value": "ia_upload_failure_count",
+                        "display_name": "Ia upload failure count",
+                    },
+                    {"value": "thumbnail", "display_name": "Thumbnail"},
+                    {
+                        "value": "thumbnail_status",
+                        "display_name": "Thumbnail status",
+                    },
+                    {"value": "plain_text", "display_name": "Plain text"},
+                    {"value": "ocr_status", "display_name": "Ocr status"},
+                    {"value": "description", "display_name": "Description"},
+                    {
+                        "value": "document_number",
+                        "display_name": "Document number",
+                    },
+                    {
+                        "value": "attachment_number",
+                        "display_name": "Attachment number",
+                    },
+                    {"value": "url", "display_name": "Url"},
+                    {"value": "docket_entry", "display_name": "Docket entry"},
+                ],
+            },
         ),
         AfterValidator(comma_separated_post_validator),
         BeforeValidator(multiple_choice_validator),
@@ -44,24 +87,28 @@ class ScotusDocumentsEndpoint(Endpoint):
         None | datetime | Filter7,
         Field(
             None,
+            description="The moment when the item was created.",
         ),
     ]
     date_modified: Annotated[
         None | datetime | Filter7,
         Field(
             None,
+            description="The last moment when the item was modified. A value in year 1750 indicates the value is unknown",
         ),
     ]
     sha1: Annotated[
         None | str,
         Field(
             None,
+            description="The ID used for a document in RECAP",
         ),
     ]
     ocr_status: Annotated[
         None | int | Filter4,
         Field(
             None,
+            description="The status of OCR processing on this item.",
             json_schema_extra={
                 "choices": [
                     {"value": 1, "display_name": "OCR Complete"},
@@ -77,6 +124,7 @@ class ScotusDocumentsEndpoint(Endpoint):
         None | int | Filter5,
         Field(
             None,
+            description="The document number on the docket page in SCOTUS.",
         ),
     ]
     is_available: Annotated[
@@ -89,7 +137,7 @@ class ScotusDocumentsEndpoint(Endpoint):
         None | dict[str, Any] | int,
         Field(
             None,
-            description="Related filter: pass a scotus-docket-entries record\u0027s id, or a dict of scotus-docket-entries sub-filters (sent as docket_entry__\u003csubfilter\u003e lookups). Not an enumerated choice field.",
+            description="The Docket this document is associated with.",
             json_schema_extra={
                 "related_class_name": "ScotusDocketEntriesEndpoint",
             },

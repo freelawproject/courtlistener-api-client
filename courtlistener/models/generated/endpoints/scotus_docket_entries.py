@@ -34,6 +34,29 @@ class ScotusDocketEntriesEndpoint(Endpoint):
         Field(
             None,
             description="Filter which fields are returned.",
+            json_schema_extra={
+                "choices": [
+                    {"value": "resource_uri", "display_name": "Resource uri"},
+                    {"value": "id", "display_name": "Id"},
+                    {"value": "docket", "display_name": "Docket"},
+                    {
+                        "value": "scotus_documents",
+                        "display_name": "Scotus documents",
+                    },
+                    {"value": "date_created", "display_name": "Date created"},
+                    {
+                        "value": "date_modified",
+                        "display_name": "Date modified",
+                    },
+                    {"value": "entry_number", "display_name": "Entry number"},
+                    {"value": "description", "display_name": "Description"},
+                    {"value": "date_filed", "display_name": "Date filed"},
+                    {
+                        "value": "sequence_number",
+                        "display_name": "Sequence number",
+                    },
+                ],
+            },
         ),
         AfterValidator(comma_separated_post_validator),
         BeforeValidator(multiple_choice_validator),
@@ -48,24 +71,28 @@ class ScotusDocketEntriesEndpoint(Endpoint):
         None | datetime | Filter7,
         Field(
             None,
+            description="The moment when the item was created.",
         ),
     ]
     date_modified: Annotated[
         None | datetime | Filter7,
         Field(
             None,
+            description="The last moment when the item was modified. A value in year 1750 indicates the value is unknown",
         ),
     ]
     date_filed: Annotated[
         None | date | Filter6,
         Field(
             None,
+            description="The date that SCOTUS indicates this entry was filed.",
         ),
     ]
     entry_number: Annotated[
         None | int | Filter5,
         Field(
             None,
+            description="Entry number on the SCOTUS Docket page.",
         ),
     ]
     docket: Annotated[

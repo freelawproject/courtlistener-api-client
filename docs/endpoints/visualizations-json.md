@@ -13,4 +13,21 @@ client.visualizations_json.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  |  | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [6](#fields) | Filter which fields are returned. |
+
+## Choices
+
+### `fields`
+
+<details><summary>6 choices</summary>
+
+| Value | Label |
+|---|---|
+| `"resource_uri"` | Resource uri |
+| `"id"` | Id |
+| `"date_created"` | Date created |
+| `"date_modified"` | Date modified |
+| `"json_data"` | Json data |
+| `"map"` | Map |
+
+</details>

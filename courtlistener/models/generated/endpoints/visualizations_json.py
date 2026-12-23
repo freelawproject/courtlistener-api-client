@@ -26,6 +26,19 @@ class VisualizationsJsonEndpoint(Endpoint):
         Field(
             None,
             description="Filter which fields are returned.",
+            json_schema_extra={
+                "choices": [
+                    {"value": "resource_uri", "display_name": "Resource uri"},
+                    {"value": "id", "display_name": "Id"},
+                    {"value": "date_created", "display_name": "Date created"},
+                    {
+                        "value": "date_modified",
+                        "display_name": "Date modified",
+                    },
+                    {"value": "json_data", "display_name": "Json data"},
+                    {"value": "map", "display_name": "Map"},
+                ],
+            },
         ),
         AfterValidator(comma_separated_post_validator),
         BeforeValidator(multiple_choice_validator),
