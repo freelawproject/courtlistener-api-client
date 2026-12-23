@@ -29,6 +29,32 @@ class ScotusDocketMetadataEndpoint(Endpoint):
         Field(
             None,
             description="Filter which fields are returned.",
+            json_schema_extra={
+                "choices": [
+                    {"value": "resource_uri", "display_name": "Resource uri"},
+                    {"value": "id", "display_name": "Id"},
+                    {"value": "date_created", "display_name": "Date created"},
+                    {
+                        "value": "date_modified",
+                        "display_name": "Date modified",
+                    },
+                    {"value": "capital_case", "display_name": "Capital case"},
+                    {
+                        "value": "date_discretionary_court_decision",
+                        "display_name": "Date discretionary court decision",
+                    },
+                    {"value": "linked_with", "display_name": "Linked with"},
+                    {
+                        "value": "questions_presented_url",
+                        "display_name": "Questions presented url",
+                    },
+                    {
+                        "value": "questions_presented_file",
+                        "display_name": "Questions presented file",
+                    },
+                    {"value": "docket", "display_name": "Docket"},
+                ],
+            },
         ),
         AfterValidator(comma_separated_post_validator),
         BeforeValidator(multiple_choice_validator),
@@ -43,31 +69,35 @@ class ScotusDocketMetadataEndpoint(Endpoint):
         None | datetime | Filter7,
         Field(
             None,
+            description="The moment when the item was created.",
         ),
     ]
     date_modified: Annotated[
         None | datetime | Filter7,
         Field(
             None,
+            description="The last moment when the item was modified. A value in year 1750 indicates the value is unknown",
         ),
     ]
     capital_case: Annotated[
         None | bool,
         Field(
             None,
+            description="Whether this SCOTUS case is a capital case.",
         ),
     ]
     date_discretionary_court_decision: Annotated[
         None | date | Filter6,
         Field(
             None,
+            description="The date of the Court\u0027s discretionary decision.",
         ),
     ]
     docket: Annotated[
         None | dict[str, Any] | int,
         Field(
             None,
-            description="Related filter: pass a dockets record\u0027s id, or a dict of dockets sub-filters (sent as docket__\u003csubfilter\u003e lookups). Not an enumerated choice field.",
+            description="The docket this SCOTUS metadata applies to.",
             json_schema_extra={
                 "related_class_name": "DocketsEndpoint",
             },

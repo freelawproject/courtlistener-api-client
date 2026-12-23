@@ -13,18 +13,48 @@ client.scotus_documents.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  |  | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [21](#fields) | Filter which fields are returned. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
-| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `sha1` | string |  |  |  |
-| `ocr_status` | integer | `gt`, `gte`, `lt`, `lte`, `range` | [4](#ocr_status) |  |
-| `document_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  |  |
+| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The moment when the item was created. |
+| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The last moment when the item was modified. A value in year 1750 indicates the value is unknown |
+| `sha1` | string |  |  | The ID used for a document in RECAP |
+| `ocr_status` | integer | `gt`, `gte`, `lt`, `lte`, `range` | [4](#ocr_status) | The status of OCR processing on this item. |
+| `document_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  | The document number on the docket page in SCOTUS. |
 | `is_available` | boolean |  |  |  |
-| `docket_entry` | integer |  |  | Related filter: pass a scotus-docket-entries record's id, or a dict of scotus-docket-entries sub-filters (sent as docket_entry__<subfilter> lookups). Not an enumerated choice field. |
+| `docket_entry` | integer |  |  | The Docket this document is associated with. |
 | `order_by` | string \| array of string |  | [8](#order_by) |  |
 
 ## Choices
+
+### `fields`
+
+<details><summary>21 choices</summary>
+
+| Value | Label |
+|---|---|
+| `"resource_uri"` | Resource uri |
+| `"id"` | Id |
+| `"absolute_url"` | Absolute url |
+| `"is_available"` | Is available |
+| `"date_created"` | Date created |
+| `"date_modified"` | Date modified |
+| `"sha1"` | Sha1 |
+| `"page_count"` | Page count |
+| `"file_size"` | File size |
+| `"filepath_local"` | Filepath local |
+| `"filepath_ia"` | Filepath ia |
+| `"ia_upload_failure_count"` | Ia upload failure count |
+| `"thumbnail"` | Thumbnail |
+| `"thumbnail_status"` | Thumbnail status |
+| `"plain_text"` | Plain text |
+| `"ocr_status"` | Ocr status |
+| `"description"` | Description |
+| `"document_number"` | Document number |
+| `"attachment_number"` | Attachment number |
+| `"url"` | Url |
+| `"docket_entry"` | Docket entry |
+
+</details>
 
 ### `ocr_status`
 

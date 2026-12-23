@@ -13,17 +13,36 @@ client.scotus_docket_entries.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  |  | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [10](#fields) | Filter which fields are returned. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
-| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `date_filed` | string (date) | `day`, `gt`, `gte`, `lt`, `lte`, `month`, `range`, `year` |  |  |
-| `entry_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  |  |
+| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The moment when the item was created. |
+| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The last moment when the item was modified. A value in year 1750 indicates the value is unknown |
+| `date_filed` | string (date) | `day`, `gt`, `gte`, `lt`, `lte`, `month`, `range`, `year` |  | The date that SCOTUS indicates this entry was filed. |
+| `entry_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  | Entry number on the SCOTUS Docket page. |
 | `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
 | `scotus_documents` | integer |  |  | Related filter: pass a scotus-documents record's id, or a dict of scotus-documents sub-filters (sent as scotus_documents__<subfilter> lookups). Not an enumerated choice field. |
 | `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
+
+### `fields`
+
+<details><summary>10 choices</summary>
+
+| Value | Label |
+|---|---|
+| `"resource_uri"` | Resource uri |
+| `"id"` | Id |
+| `"docket"` | Docket |
+| `"scotus_documents"` | Scotus documents |
+| `"date_created"` | Date created |
+| `"date_modified"` | Date modified |
+| `"entry_number"` | Entry number |
+| `"description"` | Description |
+| `"date_filed"` | Date filed |
+| `"sequence_number"` | Sequence number |
+
+</details>
 
 ### `order_by`
 

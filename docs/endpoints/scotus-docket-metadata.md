@@ -13,16 +13,35 @@ client.scotus_docket_metadata.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  |  | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [10](#fields) | Filter which fields are returned. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
-| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  |  |
-| `capital_case` | boolean |  |  |  |
-| `date_discretionary_court_decision` | string (date) | `day`, `gt`, `gte`, `lt`, `lte`, `month`, `range`, `year` |  |  |
-| `docket` | integer |  |  | Related filter: pass a dockets record's id, or a dict of dockets sub-filters (sent as docket__<subfilter> lookups). Not an enumerated choice field. |
+| `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The moment when the item was created. |
+| `date_modified` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The last moment when the item was modified. A value in year 1750 indicates the value is unknown |
+| `capital_case` | boolean |  |  | Whether this SCOTUS case is a capital case. |
+| `date_discretionary_court_decision` | string (date) | `day`, `gt`, `gte`, `lt`, `lte`, `month`, `range`, `year` |  | The date of the Court's discretionary decision. |
+| `docket` | integer |  |  | The docket this SCOTUS metadata applies to. |
 | `order_by` | string \| array of string |  | [6](#order_by) |  |
 
 ## Choices
+
+### `fields`
+
+<details><summary>10 choices</summary>
+
+| Value | Label |
+|---|---|
+| `"resource_uri"` | Resource uri |
+| `"id"` | Id |
+| `"date_created"` | Date created |
+| `"date_modified"` | Date modified |
+| `"capital_case"` | Capital case |
+| `"date_discretionary_court_decision"` | Date discretionary court decision |
+| `"linked_with"` | Linked with |
+| `"questions_presented_url"` | Questions presented url |
+| `"questions_presented_file"` | Questions presented file |
+| `"docket"` | Docket |
+
+</details>
 
 ### `order_by`
 
