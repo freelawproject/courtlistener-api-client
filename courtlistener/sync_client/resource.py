@@ -13,7 +13,11 @@ from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlparse
 
 from courtlistener.models import Endpoint, Page
-from courtlistener.utils import flatten_filters, validate_model_fields
+from courtlistener.utils import (
+    flatten_filters,
+    validate_id,
+    validate_model_fields,
+)
 
 if TYPE_CHECKING:
     from courtlistener.sync_client.client import CourtListener
@@ -209,14 +213,15 @@ class Resource:
         filters = {k: v for k, v in filters.items() if v is not None}
         return filters
 
+    def _item_path(self, id: int | float | str) -> str:
+        return f"{self._endpoint}{validate_id(self._model, id)}/"
+
     def get(
         self,
         id: int | float | str,
         fields: builtins.list[str] | str | None = None,
     ) -> dict[str, Any]:
         """Get a resource by its ID."""
-        if isinstance(id, float) and float(id).is_integer():
-            id = int(id)
         params = {}
         if fields:
             fields = validate_model_fields(self._model, fields)
@@ -224,9 +229,7 @@ class Resource:
             params["fields"] = fields_str
         return cast(
             dict[str, Any],
-            self._client._request(
-                "GET", f"{self._endpoint}{id}/", params=params
-            ),
+            self._client._request("GET", self._item_path(id), params=params),
         )
 
     def list(self, **filters: Any) -> ResourceIterator:

@@ -46,14 +46,12 @@ class DocketAlerts(Resource):
         body = validated.model_dump(exclude_none=True)
         return cast(
             dict[str, Any],
-            self._client._request(
-                "PATCH", f"{self._endpoint}{id}/", json=body
-            ),
+            self._client._request("PATCH", self._item_path(id), json=body),
         )
 
     def delete(self, id: int) -> None:
         """Delete a docket alert."""
-        self._client._request("DELETE", f"{self._endpoint}{id}/")
+        self._client._request("DELETE", self._item_path(id))
 
     def subscribe(self, docket: int) -> dict[str, Any]:
         """Subscribe to a docket (convenience for create with type=1)."""

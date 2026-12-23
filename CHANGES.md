@@ -11,7 +11,7 @@ Changes:
 -
 
 Fixes:
--
+- `get`, `update` and `delete` raise the new `InvalidIDError` for an id that doesn't look like one of the endpoint's, such as `../courts/scotus`, instead of putting it in the request path. [#476](https://github.com/freelawproject/courtlistener-api-client/issues/476)
 
 ### 2.3.4 - 2026-12-23
 

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, get_args
 from pydantic import BaseModel, TypeAdapter, ValidationInfo
 from pydantic.fields import FieldInfo
 
-from courtlistener.exceptions import InvalidFieldsError
+from courtlistener.exceptions import InvalidFieldsError, InvalidIDError
 
 if TYPE_CHECKING:
     from courtlistener.models import Endpoint
@@ -102,6 +102,24 @@ def validate_model_fields(
                         f"Fields must be one of: {values}"
                     )
     return fields
+
+
+def validate_id(model: type["Endpoint"], id: int | float | str) -> str:
+    """Check that an id looks like one of the endpoint's, for use in a path."""
+    if isinstance(id, float) and float(id).is_integer():
+        id = int(id)
+    value = str(id)
+    field = model.model_fields.get("id")
+    if field is not None and int in get_args(field.annotation):
+        pattern, expected = r"[0-9]+", "are integers"
+    else:
+        pattern = r"[A-Za-z0-9_-]+"
+        expected = "have only letters, digits, `_` and `-`"
+    if not re.fullmatch(pattern, value):
+        raise InvalidIDError(
+            f"Invalid id {value!r}: `{model.endpoint_id}` ids {expected}."
+        )
+    return value
 
 
 def get_endpoint_model_from_info(info: ValidationInfo) -> type["Endpoint"]:

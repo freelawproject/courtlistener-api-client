@@ -71,7 +71,7 @@ client.docket_alerts.update(id, alert_type=...)
 
 ### delete
 
-Source: [`DocketAlerts.delete`](../../courtlistener/sync_client/docket_alerts.py#L54)
+Source: [`DocketAlerts.delete`](../../courtlistener/sync_client/docket_alerts.py#L52)
 
 Delete a docket alert.
 
@@ -85,7 +85,7 @@ client.docket_alerts.delete(id)
 
 ### unsubscribe
 
-Source: [`DocketAlerts.unsubscribe`](../../courtlistener/sync_client/docket_alerts.py#L65)
+Source: [`DocketAlerts.unsubscribe`](../../courtlistener/sync_client/docket_alerts.py#L63)
 
 Unsubscribe from a docket: finds your alert for it and deletes it. Returns `True` if it deleted an alert, or `False` if you had no alert for that docket.
 

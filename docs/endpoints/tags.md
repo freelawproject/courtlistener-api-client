@@ -63,7 +63,7 @@ client.tags.update(id, **data)
 
 ### delete
 
-Source: [`Tags.delete`](../../courtlistener/sync_client/tags.py#L59)
+Source: [`Tags.delete`](../../courtlistener/sync_client/tags.py#L57)
 
 Delete one of your tags. This removes it from every docket it's on.
 

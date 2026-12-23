@@ -9,6 +9,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+from courtlistener import InvalidIDError
 from courtlistener.async_client.resource import AsyncResource
 from courtlistener.models import ENDPOINTS
 
@@ -16,10 +17,10 @@ pytestmark = pytest.mark.asyncio
 
 
 class TestGetIdNormalization:
-    async def _requested_path(self, id):
+    async def _requested_path(self, id, endpoint="dockets"):
         client = MagicMock()
         client._request = AsyncMock(return_value={})
-        await AsyncResource(client, ENDPOINTS["dockets"]).get(id)
+        await AsyncResource(client, ENDPOINTS[endpoint]).get(id)
         return client._request.await_args.args[1]
 
     async def test_integral_float_is_normalized(self):
@@ -29,8 +30,10 @@ class TestGetIdNormalization:
         assert (await self._requested_path(5)).endswith("/5/")
 
     async def test_str_passes_through(self):
-        assert (await self._requested_path("scotus")).endswith("/scotus/")
+        assert (await self._requested_path("scotus", "courts")).endswith(
+            "/scotus/"
+        )
 
-    async def test_non_integral_float_is_left_alone(self):
-        # Garbage in, garbage out: the API's 404 is the error surface.
-        assert (await self._requested_path(5.5)).endswith("/5.5/")
+    async def test_malformed_id_is_rejected(self):
+        with pytest.raises(InvalidIDError, match="Invalid id"):
+            await self._requested_path("../dockets/1", "courts")

@@ -7,15 +7,37 @@ filter path already coerces these via the pydantic endpoint models, so
 
 from unittest.mock import MagicMock
 
+import pytest
+
+from courtlistener import (
+    Alerts,
+    DocketAlerts,
+    DocketTags,
+    InvalidIDError,
+    Prayers,
+    Tags,
+)
 from courtlistener.models import ENDPOINTS
 from courtlistener.sync_client.resource import Resource
 
+BAD_IDS = [
+    "",
+    "..",
+    "../courts/scotus",
+    "%2e%2e%2fcourts",
+    "https://example.com/",
+    "1?fields=id",
+    "1#x",
+    "1\n",
+    5.5,
+]
+
 
 class TestGetIdNormalization:
-    def _requested_path(self, id):
+    def _requested_path(self, id, endpoint="dockets"):
         client = MagicMock()
         client._request = MagicMock(return_value={})
-        Resource(client, ENDPOINTS["dockets"]).get(id)
+        Resource(client, ENDPOINTS[endpoint]).get(id)
         return client._request.call_args.args[1]
 
     def test_integral_float_is_normalized(self):
@@ -25,8 +47,34 @@ class TestGetIdNormalization:
         assert self._requested_path(5).endswith("/5/")
 
     def test_str_passes_through(self):
-        assert self._requested_path("scotus").endswith("/scotus/")
+        assert self._requested_path("scotus", "courts").endswith("/scotus/")
 
-    def test_non_integral_float_is_left_alone(self):
-        # Garbage in, garbage out: the API's 404 is the error surface.
-        assert self._requested_path(5.5).endswith("/5.5/")
+    @pytest.mark.parametrize("endpoint", ["dockets", "courts", "prayers"])
+    @pytest.mark.parametrize("id", BAD_IDS)
+    def test_malformed_id_is_rejected(self, id, endpoint):
+        with pytest.raises(InvalidIDError, match="Invalid id"):
+            self._requested_path(id, endpoint)
+
+    def test_word_is_rejected_where_ids_are_integers(self):
+        with pytest.raises(InvalidIDError, match="`dockets` ids are integers"):
+            self._requested_path("scotus")
+
+
+@pytest.mark.parametrize(
+    "resource,method",
+    [
+        (Alerts, "update"),
+        (Alerts, "delete"),
+        (DocketAlerts, "update"),
+        (DocketAlerts, "delete"),
+        (DocketTags, "delete"),
+        (Prayers, "delete"),
+        (Tags, "update"),
+        (Tags, "delete"),
+    ],
+)
+def test_writes_reject_a_malformed_id(resource, method):
+    client = MagicMock()
+    with pytest.raises(InvalidIDError):
+        getattr(resource(client), method)("../dockets/1")
+    client._request.assert_not_called()

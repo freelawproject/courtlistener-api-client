@@ -63,7 +63,7 @@ client.alerts.update(id, **data)
 
 ### delete
 
-Source: [`Alerts.delete`](../../courtlistener/sync_client/alerts.py#L58)
+Source: [`Alerts.delete`](../../courtlistener/sync_client/alerts.py#L56)
 
 Delete a search alert.
 

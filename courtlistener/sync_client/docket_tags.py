@@ -36,4 +36,4 @@ class DocketTags(Resource):
 
     def delete(self, id: int) -> None:
         """Remove a docket from a tag, by the docket tag's ID."""
-        self._client._request("DELETE", f"{self._endpoint}{id}/")
+        self._client._request("DELETE", self._item_path(id))

@@ -45,10 +45,10 @@ class AsyncAlerts(AsyncResource):
         return cast(
             dict[str, Any],
             await self._client._request(
-                "PATCH", f"{self._endpoint}{id}/", json=body
+                "PATCH", self._item_path(id), json=body
             ),
         )
 
     async def delete(self, id: int) -> None:
         """Delete a search alert."""
-        await self._client._request("DELETE", f"{self._endpoint}{id}/")
+        await self._client._request("DELETE", self._item_path(id))
