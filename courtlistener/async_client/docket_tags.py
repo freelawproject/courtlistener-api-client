@@ -30,4 +30,4 @@ class AsyncDocketTags(AsyncResource):
 
     async def delete(self, id: int) -> None:
         """Remove a docket from a tag, by the docket tag's ID."""
-        await self._client._request("DELETE", f"{self._endpoint}{id}/")
+        await self._client._request("DELETE", self._item_path(id))

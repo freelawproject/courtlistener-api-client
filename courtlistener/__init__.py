@@ -10,7 +10,11 @@ from courtlistener.async_client.resource import (
     AsyncResourceIterator,
 )
 from courtlistener.async_client.tags import AsyncTags
-from courtlistener.exceptions import CourtListenerAPIError, InvalidFieldsError
+from courtlistener.exceptions import (
+    CourtListenerAPIError,
+    InvalidFieldsError,
+    InvalidIDError,
+)
 from courtlistener.sync_client.alerts import Alerts
 from courtlistener.sync_client.api_usage import ApiUsage
 from courtlistener.sync_client.citation_lookup import CitationLookup
@@ -39,6 +43,7 @@ __all__ = [
     "DocketAlerts",
     "DocketTags",
     "InvalidFieldsError",
+    "InvalidIDError",
     "Prayers",
     "Resource",
     "ResourceIterator",

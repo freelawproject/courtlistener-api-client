@@ -9,6 +9,10 @@ class InvalidFieldsError(ValueError):
     """Requested `fields` include names the endpoint doesn't offer."""
 
 
+class InvalidIDError(ValueError):
+    """An id doesn't look like one of the endpoint's ids."""
+
+
 class CourtListenerAPIError(Exception):
     """Raised when the CourtListener API returns an error response.
 

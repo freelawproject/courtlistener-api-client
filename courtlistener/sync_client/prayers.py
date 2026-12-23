@@ -34,4 +34,4 @@ class Prayers(Resource):
 
     def delete(self, id: int) -> None:
         """Delete a prayer that has not yet been granted."""
-        self._client._request("DELETE", f"{self._endpoint}{id}/")
+        self._client._request("DELETE", self._item_path(id))
