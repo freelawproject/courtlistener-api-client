@@ -11,6 +11,8 @@ class Endpoint(BaseModel):
     endpoint: ClassVar[str]
     endpoint_id: ClassVar[str]
     endpoint_name: ClassVar[str]
+    # Names that `fields` takes for nested records, like `recap_documents__id`.
+    nested_fields: ClassVar[tuple[str, ...]] = ()
 
     model_config = ConfigDict(extra="forbid", coerce_numbers_to_str=True)
 

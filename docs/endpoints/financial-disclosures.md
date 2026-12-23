@@ -13,7 +13,7 @@ client.financial_disclosures.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  | [24](#fields) | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [24](#fields) | Filter which fields are returned. Use `__` for a nested record's fields, such as `agreements__id`. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
 | `person` | integer |  |  | Related filter: pass a people record's id, or a dict of people sub-filters (sent as person__<subfilter> lookups). Not an enumerated choice field. |
 | `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The moment when the item was created. |

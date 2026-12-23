@@ -95,3 +95,33 @@ class TestFieldErrors:
         with pytest.raises(ValueError) as excinfo:
             validate_model_fields(ENDPOINTS["parties"], ["id", "docket"])
         assert "`docket` is a filter on this endpoint" in str(excinfo.value)
+
+
+class TestNestedFields:
+    """`fields` takes nested records' fields, in `get` and `list` (#473)."""
+
+    @pytest.mark.parametrize(
+        "endpoint_id,fields",
+        [
+            ("docket_entries", "id,recap_documents__id"),
+            ("people", "id,educations__degree_year"),
+        ],
+    )
+    def test_valid(self, endpoint_id, fields):
+        model = ENDPOINTS[endpoint_id]
+        assert model(fields=fields).fields == fields
+        assert validate_model_fields(model, fields) == fields.split(",")
+
+    def test_invalid(self):
+        model = ENDPOINTS["docket_entries"]
+        with pytest.raises(ValueError, match="recap_documents__bogus"):
+            model(fields="id,recap_documents__bogus")
+        with pytest.raises(ValueError, match="recap_documents__bogus"):
+            validate_model_fields(model, "id,recap_documents__bogus")
+
+    def test_rejected_where_the_api_ignores_them(self):
+        with pytest.raises(ValueError, match="citations__volume"):
+            ENDPOINTS["clusters"](fields="id,citations__volume")
+
+    def test_left_out_of_the_schema_choices(self):
+        assert not any("__" in c for c in _field_choices("docket_entries"))

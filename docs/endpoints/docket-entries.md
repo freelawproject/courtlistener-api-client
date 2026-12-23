@@ -13,7 +13,7 @@ client.docket_entries.list(**kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `fields` | string \| array of string |  | [13](#fields) | Filter which fields are returned. |
+| `fields` | string \| array of string |  | [13](#fields) | Filter which fields are returned. Use `__` for a nested record's fields, such as `recap_documents__id`. |
 | `id` | integer | `gt`, `gte`, `lt`, `lte`, `range` |  |  |
 | `entry_number` | integer | `gt`, `gte`, `isnull`, `lt`, `lte`, `range` |  | # on the PACER docket page. For appellate cases, this may be the internal PACER ID for the document, when an entry ID is otherwise unavailable. |
 | `date_created` | string (date-time) | `day`, `gt`, `gte`, `hour`, `lt`, `lte`, `minute`, `month`, `range`, `second`, `year` |  | The moment when the item was created. |
