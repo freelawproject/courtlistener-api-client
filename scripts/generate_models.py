@@ -2,14 +2,16 @@ import argparse
 import ast
 import json
 import subprocess
-from pathlib import Path
+import time
 from typing import Any
 
+import httpx
 from dotenv import load_dotenv
 from jinja2 import Environment, FileSystemLoader
 from utils import BASE_DIR, DOCS_DIR
 
 from courtlistener import CourtListener
+from courtlistener.exceptions import CourtListenerAPIError
 
 TEMPLATES_DIR = BASE_DIR / "scripts" / "templates"
 GENERATED_DIR = BASE_DIR / "courtlistener" / "models" / "generated"
@@ -17,6 +19,7 @@ ENDPOINTS_DIR = GENERATED_DIR / "endpoints"
 FILTERS_DIR = GENERATED_DIR / "filters"
 UNLISTED_COURTS_PATH = GENERATED_DIR / "unlisted_courts.py"
 HTTP_OPTIONS_PATH = DOCS_DIR / ".src" / "http_options.json"
+COURT_CHOICES_PATH = BASE_DIR / "scripts" / "court_choices.json"
 
 RELATED_ENDPOINT_MAP = {
     "opinion-clusters": "clusters",
@@ -59,9 +62,7 @@ NESTED_RECORDS = {
 
 
 # Courts with `"show": false` are valid, but aren't listed as choices.
-ALL_COURTS = json.loads(
-    Path(BASE_DIR / "scripts" / "court_choices.json").read_text()
-)
+ALL_COURTS = json.loads(COURT_CHOICES_PATH.read_text())
 COURT_CHOICES = [c for c in ALL_COURTS if c.get("show", True)]
 UNLISTED_COURTS = [c for c in ALL_COURTS if not c.get("show", True)]
 
@@ -569,6 +570,45 @@ def get_options() -> dict[str, Any]:
     return options
 
 
+def get_courts(tries: int = 5) -> list[dict[str, Any]]:
+    """Get every court from the API"""
+    courts = CourtListener().courts.list(
+        fields=["id", "full_name", "in_use"], order_by="id"
+    )
+    results = []
+    while True:
+        try:
+            # After an error, this resumes at the page that failed.
+            for court in courts:
+                results.append(court)
+            return results
+        except (CourtListenerAPIError, httpx.TransportError):
+            tries -= 1
+            if not tries:
+                raise
+            time.sleep(10)
+
+
+def refresh_courts() -> None:
+    """Update the courts from the API, keeping the order of known ones."""
+    live = {}
+    for court in get_courts():
+        live[court["id"]] = {
+            "value": court["id"],
+            "display_name": court["full_name"].strip(),
+        }
+        if not court["in_use"]:
+            live[court["id"]]["show"] = False
+    known = [c["value"] for c in ALL_COURTS if c["value"] in live]
+    courts = [live[court_id] for court_id in dict.fromkeys([*known, *live])]
+    COURT_CHOICES_PATH.write_text(
+        json.dumps(courts, indent=4, ensure_ascii=False) + "\n"
+    )
+    # Update in place, since SEARCH_FILTERS refers to COURT_CHOICES.
+    COURT_CHOICES[:] = [c for c in courts if c.get("show", True)]
+    UNLISTED_COURTS[:] = [c for c in courts if not c.get("show", True)]
+
+
 def get_orderings(endpoint_options: dict[str, Any]) -> dict[str, Any] | None:
     """Add order_by filter to the endpoint options."""
     orderings = endpoint_options.get("ordering", [])
@@ -907,8 +947,10 @@ def main() -> None:
         "--no-cache",
         action="store_true",
         help=(
-            "Fetch fresh HTTP OPTIONS from the API instead of loading "
-            f"the cached dump at {HTTP_OPTIONS_PATH.relative_to(BASE_DIR)}."
+            "Fetch fresh HTTP OPTIONS and courts from the API instead of "
+            "loading the cached dumps at "
+            f"{HTTP_OPTIONS_PATH.relative_to(BASE_DIR)} and "
+            f"{COURT_CHOICES_PATH.relative_to(BASE_DIR)}."
         ),
     )
     args = parser.parse_args()
@@ -920,6 +962,10 @@ def main() -> None:
         trim_blocks=True,
         lstrip_blocks=True,
     )
+
+    # If this fails, the run stops before any file is written.
+    if args.no_cache:
+        refresh_courts()
 
     data = get_endpoint_data(use_cache=not args.no_cache)
 
