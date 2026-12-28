@@ -54,7 +54,7 @@ uv run python scripts/generate_docs.py
 
 Without `--no-cache`, the script regenerates the models from the cached file. The nightly `API Check` workflow runs the same steps and opens a PR when the API has changed. It authenticates with the `COURTLISTENER_TOKEN` repository secret. That token should belong to the CourtListener account `api-client-user`, whose credentials are saved in Bitwarden in the Development/AI collection.
 
-Search's `court` choices come from `scripts/court_choices.json`. Courts with `"show": false` go in `courtlistener/models/generated/inactive_courts.py` instead: search accepts them, but doesn't list them.
+Search's `court` choices come from `scripts/court_choices.json`. Courts with `"show": false` go in `courtlistener/models/generated/unlisted_courts.py` instead: search accepts them, but doesn't list them.
 
 Don't edit the generated models by hand; change `scripts/generate_models.py` or its templates in `scripts/templates/` and rerun it.
 

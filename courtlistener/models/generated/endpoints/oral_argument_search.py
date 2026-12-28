@@ -29,7 +29,7 @@ class OralArgumentSearchEndpoint(Endpoint):
         None | str | list[str],
         Field(
             None,
-            description="Court ID or space-separated list of IDs. A parent court\u0027s ID, such as `texapp`, includes its child courts, such as `txctapp1`. Inactive courts are accepted, but aren\u0027t in the listed choices; find their IDs with the `courts` endpoint.",
+            description="Court ID or space-separated list of IDs. A parent court\u0027s ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint.",
             json_schema_extra={
                 "choices": [
                     {

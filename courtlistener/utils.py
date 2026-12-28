@@ -310,12 +310,12 @@ def multiple_choice_validator(
     choice_dict = get_choice_dict_from_info(info)
     valid_choices: dict[Any, str] = {**choice_dict}
     if info.field_name == "court":
-        from courtlistener.models.generated.inactive_courts import (
-            INACTIVE_COURTS,
+        from courtlistener.models.generated.unlisted_courts import (
+            UNLISTED_COURTS,
         )
 
-        # Not in `choice_dict`, so that errors only suggest active courts.
-        valid_choices |= INACTIVE_COURTS
+        # Not in `choice_dict`, so that errors only suggest listed courts.
+        valid_choices |= UNLISTED_COURTS
     values_list = flatten_choice_values(
         values if isinstance(values, list) else [values]
     )

@@ -19,7 +19,7 @@ from courtlistener.models.generated.endpoints.docket_entries import (
 from courtlistener.models.generated.endpoints.opinion_search import (
     OpinionSearchEndpoint,
 )
-from courtlistener.models.generated.inactive_courts import INACTIVE_COURTS
+from courtlistener.models.generated.unlisted_courts import UNLISTED_COURTS
 from courtlistener.utils import multiple_choice_validator
 
 
@@ -315,18 +315,18 @@ class TestInvalidChoiceNaming:
         assert str(exc_info.value).count("Did you mean") <= 5
 
 
-class TestInactiveCourts:
+class TestUnlistedCourts:
     """Courts with `in_use=false` are valid, but aren't listed (#479)."""
 
-    def test_inactive_courts_are_accepted(self):
+    def test_unlisted_courts_are_accepted(self):
         assert court_of(court="txctapp1") == "txctapp1"
         assert court_of(court="va vactapp vacc") == "va,vactapp,vacc"
-        assert court_of(court=INACTIVE_COURTS["txctapp1"]) == "txctapp1"
+        assert court_of(court=UNLISTED_COURTS["txctapp1"]) == "txctapp1"
 
-    def test_inactive_courts_are_not_listed(self):
+    def test_unlisted_courts_are_not_listed(self):
         field = ENDPOINTS["search"].model_fields["court"]
         listed = {c["value"] for c in field.json_schema_extra["choices"]}
-        assert not listed & INACTIVE_COURTS.keys()
+        assert not listed & UNLISTED_COURTS.keys()
 
     @pytest.mark.parametrize("bad", ["texapp1", "lactapp5", "ca12"])
     def test_invented_numbers_are_rejected(self, bad):
