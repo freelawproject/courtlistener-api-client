@@ -45,16 +45,16 @@ uv run tox -- --run-integration
 
 Standard list and detail endpoints are generated from the API, so they need no handwritten code. `scripts/generate_models.py` reads every endpoint listed at the API root and its HTTP OPTIONS (fields, filters, lookups, choices and orderings), then writes a model per endpoint to `courtlistener/models/generated/endpoints/` and the shared filter models to `courtlistener/models/generated/filters/`. The client finds endpoints through those models, so a new endpoint is available as `client.<endpoint>` with `get` and `list` once its model exists.
 
-The OPTIONS responses are cached in `docs/.src/http_options.json`. To pick up a new or changed endpoint, refresh the cache from the live API, then regenerate the docs:
+The OPTIONS responses are cached in `docs/.src/http_options.json`, and the courts for search's `court` in `scripts/court_choices.json`. To pick up a new or changed endpoint or court, refresh both from the live API, then regenerate the docs:
 
 ```sh
 COURTLISTENER_API_TOKEN=... uv run python scripts/generate_models.py --no-cache
 uv run python scripts/generate_docs.py
 ```
 
-Without `--no-cache`, the script regenerates the models from the cached file. The nightly `API Check` workflow runs the same steps and opens a PR when the API has changed. It authenticates with the `COURTLISTENER_TOKEN` repository secret. That token should belong to the CourtListener account `api-client-user`, whose credentials are saved in Bitwarden in the Development/AI collection.
+Without `--no-cache`, the script regenerates the models from the cached files. The nightly `API Check` workflow runs the same steps and opens a PR when the API has changed. It authenticates with the `COURTLISTENER_TOKEN` repository secret. That token should belong to the CourtListener account `api-client-user`, whose credentials are saved in Bitwarden in the Development/AI collection.
 
-Search's `court` choices come from `scripts/court_choices.json`. Courts with `"show": false` go in `courtlistener/models/generated/unlisted_courts.py` instead: search accepts them, but doesn't list them.
+In `scripts/court_choices.json`, courts whose `in_use` is false have `"show": false`. They go in `courtlistener/models/generated/unlisted_courts.py` instead of the models' choices: search accepts them, but doesn't list them.
 
 Don't edit the generated models by hand; change `scripts/generate_models.py` or its templates in `scripts/templates/` and rerun it.
 

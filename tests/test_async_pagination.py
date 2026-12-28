@@ -2,6 +2,7 @@
 
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
 
 from courtlistener import AsyncCourtListener
@@ -135,6 +136,26 @@ class TestIteration:
             if len(collected) == 2:
                 break
         assert [item["id"] async for item in it] == [3]
+
+    async def test_resumes_after_a_failed_request(self):
+        """Iterating again after an error picks up at the page that failed."""
+        error = httpx.ConnectError("down")
+        it = _iterator(
+            [
+                error,
+                _page([{"id": 1}, {"id": 2}], next=NEXT_URL),
+                error,
+                _page([{"id": 3}]),
+            ]
+        )
+        ids = []
+        for _ in range(2):
+            with pytest.raises(httpx.ConnectError):
+                async for item in it:
+                    ids.append(item["id"])
+        async for item in it:
+            ids.append(item["id"])
+        assert ids == [1, 2, 3]
 
 
 class TestCount:
