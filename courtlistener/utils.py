@@ -216,29 +216,6 @@ def filter_only_hint(model: type["Endpoint"], names: Iterable[Any]) -> str:
     )
 
 
-def numbered_suffix_hint(
-    part: Any, choice_dict: dict[str, str] | dict[int, str]
-) -> str:
-    """Explain a value that is a valid choice plus a trailing number."""
-    if not isinstance(part, str):
-        return ""
-    base = part.rstrip("0123456789")
-    if not base or base == part:
-        return ""
-    by_key = {str(k): v for k, v in choice_dict.items()}
-    name = by_key.get(base)
-    if name is None:
-        return ""
-    # Only claim there are no numbered IDs when there really are none.
-    if any(k != base and k.rstrip("0123456789") == base for k in by_key):
-        return ""
-    return (
-        f" `{part}` is not an ID: CourtListener has no numbered "
-        f"subdivisions of `{base}` ({name}); that single ID covers all "
-        "of them."
-    )
-
-
 def invalid_choice_error(
     field_name: str | None,
     invalid_parts: list[Any],
@@ -252,9 +229,7 @@ def invalid_choice_error(
     candidates = list(choice_dict) + list(choice_dict.values())
     # Fuzzy matching is O(candidates) per part; bound it for long lists.
     suggestions = "".join(
-        did_you_mean(part, candidates)
-        + numbered_suffix_hint(part, choice_dict)
-        for part in invalid_parts[:5]
+        did_you_mean(part, candidates) for part in invalid_parts[:5]
     )
     noun = "value" if len(invalid_parts) == 1 else "values"
     named = ", ".join(f"'{part}'" for part in invalid_parts)
@@ -333,6 +308,14 @@ def multiple_choice_validator(
     if values is None:
         return None
     choice_dict = get_choice_dict_from_info(info)
+    valid_choices: dict[Any, str] = {**choice_dict}
+    if info.field_name == "court":
+        from courtlistener.models.generated.inactive_courts import (
+            INACTIVE_COURTS,
+        )
+
+        # Not in `choice_dict`, so that errors only suggest active courts.
+        valid_choices |= INACTIVE_COURTS
     values_list = flatten_choice_values(
         values if isinstance(values, list) else [values]
     )
@@ -353,7 +336,7 @@ def multiple_choice_validator(
     for value in values_list:
         # Strip stray leading/trailing delimiters
         cleaned = value.strip(" ,\t\r\n") if isinstance(value, str) else value
-        valid_value = get_valid_choice(cleaned, choice_dict)
+        valid_value = get_valid_choice(cleaned, valid_choices)
         if valid_value is not None:
             valid_values.append(valid_value)
             continue
@@ -363,7 +346,7 @@ def multiple_choice_validator(
             if isinstance(cleaned, str)
             else []
         )
-        token_values = [get_valid_choice(t, choice_dict) for t in tokens]
+        token_values = [get_valid_choice(t, valid_choices) for t in tokens]
         if len(tokens) > 1 and all(v is not None for v in token_values):
             valid_values.extend(token_values)  # type: ignore[arg-type]
             continue

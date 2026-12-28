@@ -12,10 +12,10 @@ from utils import BASE_DIR, DOCS_DIR
 from courtlistener import CourtListener
 
 TEMPLATES_DIR = BASE_DIR / "scripts" / "templates"
-ENDPOINTS_DIR = (
-    BASE_DIR / "courtlistener" / "models" / "generated" / "endpoints"
-)
-FILTERS_DIR = BASE_DIR / "courtlistener" / "models" / "generated" / "filters"
+GENERATED_DIR = BASE_DIR / "courtlistener" / "models" / "generated"
+ENDPOINTS_DIR = GENERATED_DIR / "endpoints"
+FILTERS_DIR = GENERATED_DIR / "filters"
+INACTIVE_COURTS_PATH = GENERATED_DIR / "inactive_courts.py"
 HTTP_OPTIONS_PATH = DOCS_DIR / ".src" / "http_options.json"
 
 RELATED_ENDPOINT_MAP = {
@@ -58,9 +58,12 @@ NESTED_RECORDS = {
 }
 
 
-COURT_CHOICES = json.loads(
+# Courts with `"show": false` are valid, but aren't listed as choices.
+ALL_COURTS = json.loads(
     Path(BASE_DIR / "scripts" / "court_choices.json").read_text()
 )
+COURT_CHOICES = [c for c in ALL_COURTS if c.get("show", True)]
+INACTIVE_COURTS = [c for c in ALL_COURTS if not c.get("show", True)]
 
 STATE_CHOICES = [
     {"value": "AL", "display_name": "Alabama"},
@@ -206,10 +209,10 @@ SEARCH_FILTERS: dict[str, Any] = {
         "type": "MultipleChoiceStringFilter",
         "choices": COURT_CHOICES,
         "description": (
-            "Court ID or space-separated list of IDs. State intermediate "
-            "appellate courts use a single statewide ID (`texapp`, "
-            "`fladistctapp`, `lactapp`, `calctapp`); never append "
-            "district numbers."
+            "Court ID or space-separated list of IDs. A parent court's ID, "
+            "such as `texapp`, includes its child courts, such as "
+            "`txctapp1`. Inactive courts are accepted, but aren't in the "
+            "listed choices; find their IDs with the `courts` endpoint."
         ),
         "search_types": ["o", "r", "rd", "d", "p", "oa"],
     },
@@ -948,6 +951,12 @@ def main() -> None:
         )
     )
 
+    INACTIVE_COURTS_PATH.write_text(
+        env.get_template("inactive_courts.jinja2").render(
+            courts=INACTIVE_COURTS
+        )
+    )
+
     expected_files = {
         FILTERS_DIR / (filter["class_name"].lower() + ".py")
         for filter in data["filters"].values()
@@ -961,7 +970,7 @@ def main() -> None:
                 path.unlink()
                 print(f"Removed stale {path.relative_to(BASE_DIR)}")
 
-    generated = [
+    generated = [str(INACTIVE_COURTS_PATH)] + [
         str(path)
         for directory in (FILTERS_DIR, ENDPOINTS_DIR)
         for path in sorted(directory.glob("*.py"))

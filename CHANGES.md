@@ -11,7 +11,7 @@ Changes:
 -
 
 Fixes:
--
+- Search's `court` accepts the 2,882 courts whose `in_use` is false, such as `txctapp1` and `vacc`. They aren't in its listed choices. The error for an invalid court no longer says that courts such as `texapp` have no numbered subdivisions. [#479](https://github.com/freelawproject/courtlistener-api-client/issues/479)
 
 ### 2.3.5 - 2026-12-23
 
