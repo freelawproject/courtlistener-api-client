@@ -8,6 +8,17 @@ Features:
 -
 
 Changes:
+-
+
+Fixes:
+-
+
+### 2.3.6 - 2026-12-28
+
+Features:
+-
+
+Changes:
 - The nightly API check updates the courts that search accepts, so new ones no longer have to be added by hand. [#464](https://github.com/freelawproject/courtlistener-api-client/issues/464)
 
 Fixes:
