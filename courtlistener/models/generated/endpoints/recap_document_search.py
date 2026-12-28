@@ -29,7 +29,7 @@ class RecapDocumentSearchEndpoint(Endpoint):
         None | str | list[str],
         Field(
             None,
-            description="Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers.",
+            description="Court ID or space-separated list of IDs. A parent court\u0027s ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint.",
             json_schema_extra={
                 "choices": [
                     {

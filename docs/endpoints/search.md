@@ -25,7 +25,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `semantic` | boolean |  |  | Run `q` as an embedding-based search instead of keywords; better for conceptual questions. |
 | `case_name` | string |  |  |  |
@@ -52,7 +52,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -78,7 +78,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -104,7 +104,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `available_only` | boolean |  |  |  |
 | `case_name` | string |  |  |  |
@@ -130,7 +130,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `name` | string |  |  |  |
 | `born_before` | string \| string (date) |  |  |  |
@@ -149,7 +149,7 @@ client.search.list(type="o", **kwargs)
 
 | Field | Type | Lookups | Choices | Description |
 |---|---|---|---|---|
-| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers. |
+| `court` | string \| array of string |  | [483](#court) | Court ID or space-separated list of IDs. A parent court's ID, such as `texapp`, includes its child courts, such as `txctapp1`. More courts are accepted than are listed; find their IDs with the `courts` endpoint. |
 | `q` | string |  |  | Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `"due process" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead. |
 | `case_name` | string |  |  |  |
 | `docket_number` | string |  |  |  |
